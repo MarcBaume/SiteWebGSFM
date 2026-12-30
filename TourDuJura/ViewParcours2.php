@@ -10,7 +10,9 @@
 
 <?	
 /*************************** CONNECTION AVEC LA BASE DE DONNEES ***********************************/
-  $con = mysqli_connect('dxvv.myd.infomaniak.com', 'dxvv_christopheJ', 'er3z4aet1234');
+  require_once __DIR__ . '/../includes/config.php';
+  require_once __DIR__ . '/../includes/requete.php';
+  $con = mysqli_connect(HOSTNAME_DB, USER_DB, PASSWORD_DB);
    if (!$con)
   {
 		die('Could not connect: ' . mysql_error());
@@ -73,8 +75,8 @@ if (file_exists($pathFile))
 			</tr>
 			
 									<!-- Dans la base de donnée afficher le nombre de personne partante-->
-			<? 	 $sql = 'SELECT * FROM TourDuJura  WHERE IDParcours=\''.$ID. '\'';
-				$result = mysqli_query($con,$sql);
+			<? 	 $sql = 'SELECT * FROM TourDuJura  WHERE IDParcours=?';
+				$result = requetePreparee($con, $sql, [$ID]);
 				if ($result && mysqli_num_rows($result) > 0) {
 					// output data of each row
 				while($donnees = mysqli_fetch_assoc($result)) {

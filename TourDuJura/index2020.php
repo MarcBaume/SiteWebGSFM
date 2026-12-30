@@ -180,7 +180,9 @@ Merci au Franc-Montagnard pour ce bel article </br>
 </fieldset>
 <?
 /*************************** CONNECTION AVEC LA BASE DE DONNEES ***********************************/
-$con = mysqli_connect('dxvv.myd.infomaniak.com', 'dxvv_christopheJ', 'er3z4aet1234');
+require_once __DIR__ . '/../includes/config.php';
+require_once __DIR__ . '/../includes/requete.php';
+$con = mysqli_connect(HOSTNAME_DB, USER_DB, PASSWORD_DB);
 if (!$con)
 {
 	die('Could not connect: ' . mysql_error());
@@ -189,8 +191,8 @@ else
 {
 	mysqli_select_db($con ,'dxvv_jurachrono' );
 	// ***************************************** AFFICHAGE BASE de Donnée ***************************************
-	$sql = 'SELECT * FROM Course  WHERE Nom_course=\''.$NOM_COURSE.'\'AND Date=\'2021-06-18\'OR DateEtape2=\''.$DateCourse.'\'OR DateEtape3=\''.$DateCourse.'\'OR DateEtape4=\''.$DateCourse.'\'OR DateEtape5=\''.$DateCourse.'\'' ; 
-	$result = mysqli_query($con,$sql);
+	$sql = 'SELECT * FROM Course WHERE Nom_course=? AND Date=\'2021-06-18\' OR DateEtape2=? OR DateEtape3=? OR DateEtape4=? OR DateEtape5=?';
+	$result = requetePreparee($con, $sql, [$NOM_COURSE, $DateCourse, $DateCourse, $DateCourse, $DateCourse]);
 	if ($result && mysqli_num_rows($result) > 0) 
 	{
 		

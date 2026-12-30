@@ -1,224 +1,102 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="fr" >
-
-<?php include("head.php"); ?>
-  <img id="images" src="images/membre.png" style="height:300px"></img>
- <table   style="width:80% ; margin : auto">
-    
-    <tr>
-        <td class="title">
-        <a >       <i class="fa fa-calendar-o"  style= "font-size: 24px;margin:10px;"></i>  Manifestations 
-        </td>
-    </tr>
-    <tr>
-        <td  class="paragraphe2">
-    <table style="width: 90%; margin:auto;">
-    <?php
-        $reponse = $bdd->query('SELECT * FROM calendrier  ORDER BY ind ASC');
-        // On affiche chaque entrée une à une
-        while ($donnees = $reponse->fetch())
-        {
-            ?>
-            <tr>
-                <td style="width:100%" >
-                    <table style="width: 90%;margin:auto;margin-top : 10px">
-                            <tr >
-                                <td class="title" >
-                                    <a > <?php echo $donnees['Titre'] ?> </a> 
-                                </td>
-                            </tr>
-                            <tr  >
-                                <td class="paragraphe" style="margin-top:0px;">
-                                    <table>
-                                        <tr>
-                                            <td style ="width:50%">
-                                                <table>
-                                                    <tr>
-                                                        <td style="width : 50px">
-                                                            <i class="fa fa-calendar-o"  style= "font-size: 35px;"></i>
-                                                        </td>
-                                                        <td>
-                                                            <p><?php echo $donnees['date']  ?><br/></p>
-                                                        </td>
-                                                    </tr>
-                                                    <?php
-                                                        if (strlen( $donnees['heure'])>1)
-                                                        {
-?>
-                                                    <tr>
-                                            
-                                                        <td style="width : 50px">
-                                                            <i class="fa fa-clock-o"  style= "font-size: 35px;"></i>
-                                                        </td>
-                                                        <td>
-                                                            <p><?php echo $donnees['heure']  ?><br/></p>
-                                                        </td>
-                                                       
-                                                    </tr>
-                                                    <?php
-                                                        }
-?>
-                                                    <tr>
-                                                        <td style="width : 50px">
-                                                            <i class="fa fa-map-marker"  style= "font-size: 35px;"></i>
-                                                        </td>
-                                                        <td>
-                                                            <p><?php echo $donnees['lieu']  ?><br/></p>
-                                                        </td>
-                                                    </tr>
-                                                    <?php
-                                                        if (strlen( $donnees['pathWeb'])>1)
-                                                        {
-?>
-                                                    <tr>
-                                                        <td style="width : 50px">
-                                                            <i class="fa fa-info-circle"  style= "font-size: 35px;"></i>
-                                                        </td>
-                                                        <td>
-                                                            <table style="width: 100%;cursor:pointer;"  onclick="location.href='<?php echo $donnees['pathWeb']  ?>'">
-                                                                <Tr>
-                                                                    <td>
-                                                                        <p><span style="text-decoration: underline;">plus informations..</span></p>
-                                                                    </td>
-                                                                </tr>
-                                                            </table>
-                                                        
-                                                        </td>
-                                                    </tr>
-                                                    <?php }?>
-                                                </table>
-                                            </td>
-                                            <td style ="width:50%">
-                                                <img class="ImgVignette" style="width:500px" src=<?php echo $donnees['pathImage']  ?>  alt=""  />
-                                            </td>
-                                        </tr>
-                                    </table>
-                                </td>
-                            </tr>
-                        </table>
-                    </td>
-                </tr>
-            <?php 
-            }
-                $reponse->closeCursor(); // Termine le traitement de la requête
-            ?>
-        </table>
-        </td>
-        </tr>
-        </table>
-<table   style="width:90% ; margin : auto; margin-top : 40px"  > 
-    <tr>
-        <td class="title">
-	        Entrainements 
-        </td>
-    </tr>
-    <tr>
-        <td  class="paragraphe2">
 <?php
+require_once __DIR__ . '/includes/MysqlConnect.php';
 
-    // On récupère tout le contenu de la table jeux_video
-    $reponse = $bdd->query('SELECT * FROM Entrainement  ORDER BY num ASC');
-    // On affiche chaque entrée une à une
-    while ($donnees = $reponse->fetch())
-    {
-        ?>
-        <div style="display: inline-block; margin : 10px ;">
-            <table style="width:400px">
-                <tr>
-                    <td class="title"  >
-                       <?php echo $donnees['jour'] ?> </a> 
-                    </td>
-                </tr>
-                <tr>
-                    <td  class="paragraphe">
-                        <table>
-                            <tr>
-                                <td style="width : 50px">
-                                    <i class="fa fa-map-marker"  style= "font-size: 35px;"></i>
-                                </td>
-                                <td>
-                                    <p><?php echo $donnees['lieu']  ?><br/></p>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td style="width : 50px">
-                                    <i class="fa fa-clock-o"  style= "font-size: 35px;"></i>
-                                </td>
-                                <td>
-                                    <p><?php echo $donnees['debut']  ?> - <?php echo $donnees['fin'] ?></p>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td style="width : 50px">
-                                
-                                </td>
-                                <td>
-                                    <p><?php echo $donnees['activite']  ?></p>
-                                </td>
-                            </tr>
-                        </table>
-                    
-                    </td>
-                </tr>
-            </table>
-    </div>
+$evenements    = $pdo->query('SELECT * FROM calendrier ORDER BY ind ASC')->fetchAll();
+$entrainements = $pdo->query('SELECT * FROM Entrainement ORDER BY num ASC')->fetchAll();
 
-    <?php 
-    }
-        $reponse->closeCursor(); // Termine le traitement de la requête
-    ?>
-        </td>
-    </tr>
-</table>
-  </div>
-    <table style="width: 100%;margin-top : 40px">
-        <Tr>
-            <td>
-				<table style="width: 80%;margin:auto;cursor:pointer;"  onclick="location.href='club.php'">
-					<Tr>
-                        <td  class="title">
-                            <a>Le Club</a>
-                        </td>
-                    </tr>
-					<Tr >
-                      <td class="paragraphe2">
-                            <a><img src="vignettes/VignettesClub.png" style="width:500px"   alt=""  /></a>
-                        </td>
-                    </tr>
-                 
-                </table>
-            </td>
-		</tr>
-
-	</table>
-  <script>
-var myVar=setInterval(function(){myTimer()},4000);
-var MonTableau = ["membre1.png","membre2.png","membre3.png","membre4.png", "membre.png"];
-var i = 0;
-function myTimer() {		
-	i+= 1; 
-	if (i>4)
-	{
-	i=0;
-	}
-    var link = "images/" + MonTableau[i];
-chageImg(document.getElementById("images"),link);
+/** Protège une valeur placée dans un attribut HTML. */
+function attribut($valeur)
+{
+    return htmlspecialchars((string) $valeur, ENT_QUOTES, 'UTF-8', false);
 }
-function chageImg(domImg,srcImage)
-    {
-        console.log("fun chg img");
-        var img = new Image();
-        img.onload = function()
-        {
-            // Load completed
-            domImg.src = this.src;
+
+/** Affiche une ligne « icône + texte ». $html est affiché tel quel ; $icone peut être vide. */
+function ligneInfo($icone, $html)
+{
+    ?>
+    <div><?php if ($icone !== ''): ?><i class="fa <?= $icone ?> icone"></i><?php endif; ?></div>
+    <div><p><?= $html ?></p></div>
+    <?php
+}
+?>
+<!DOCTYPE html>
+<html lang="fr">
+<?php include __DIR__ . '/head.php'; ?>
+
+<img id="images" class="diaporama" src="images/membre.png" alt="Membres du club">
+
+<section class="calendrier paragraphe2">
+    <?php foreach ($evenements as $evenement): ?>
+        <article class="evenement">
+            <div class="title"><?= $evenement['Titre'] ?></div>
+            <div class="paragraphe evenement-corps">
+                <div class="evenement-colonne">
+                    <div class="infos">
+                        <?php
+                        ligneInfo('fa-calendar-o', $evenement['date']);
+                        if (strlen((string) $evenement['heure']) > 1) {
+                            ligneInfo('fa-clock-o', $evenement['heure']);
+                        }
+                        ligneInfo('fa-map-marker', $evenement['lieu']);
+                        if (strlen((string) $evenement['pathWeb']) > 1) {
+                            ligneInfo('fa-info-circle', '<a class="lien-info" href="' . attribut($evenement['pathWeb']) . '">plus d\'informations...</a>');
+                        }
+                        ?>
+                    </div>
+                </div>
+                <div class="evenement-colonne">
+                    <img class="ImgVignette" src="<?= attribut($evenement['pathImage']) ?>" alt="">
+                </div>
+            </div>
+        </article>
+    <?php endforeach; ?>
+</section>
+
+<section class="entrainements">
+    <div class="title">Entrainements</div>
+    <div class="paragraphe2">
+        <?php foreach ($entrainements as $entrainement): ?>
+            <article class="entrainement">
+                <div class="title"><?= $entrainement['jour'] ?></div>
+                <div class="paragraphe">
+                    <div class="infos">
+                        <?php
+                        ligneInfo('fa-map-marker', $entrainement['lieu']);
+                        ligneInfo('fa-clock-o', $entrainement['debut'] . ' - ' . $entrainement['fin']);
+                        ligneInfo('', $entrainement['activite']);
+                        ?>
+                    </div>
+                </div>
+            </article>
+        <?php endforeach; ?>
+    </div>
+</section>
+
+<a class="lien-club" href="club.php">
+    <div class="title">Le Club</div>
+    <div class="paragraphe2"><img src="vignettes/VignettesClub.png" alt="Le Club"></div>
+</a>
+
+<?php include __DIR__ . '/sponsors.php'; ?>
+<?php include __DIR__ . '/footer.php'; ?>
+
+<script>
+(function () {
+    var photos = ['membre.png', 'membre1.png', 'membre2.png', 'membre3.png', 'membre4.png'];
+    var diaporama = document.getElementById('images');
+    var position = 0;
+
+    setInterval(function () {
+        position = (position + 1) % photos.length;
+
+        // L'image n'est remplacée qu'une fois chargée, pour éviter un clignotement.
+        var image = new Image();
+        image.onload = function () {
+            diaporama.src = image.src;
         };
-        img.src = srcImage;
-    }
+        image.src = 'images/' + photos[position];
+    }, 4000);
+})();
 </script>
-         
-   <?php include ("sponsors.php"); ?>
-   <?php include ("footer.php"); ?>
 </body>
 </html>
-

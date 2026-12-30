@@ -1,0 +1,8 @@
+# Accès et mots de passe
+.env
+.env.*
+.vscode/sftp.json
+.htpasswd
+
+# Journaux du serveur
+*.log

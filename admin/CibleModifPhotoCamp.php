@@ -1,25 +1,55 @@
 <?php
-$pdo_options[PDO::ATTR_ERRMODE] = PDO::ERRMODE_EXCEPTION;
-	$bdd = new PDO('mysql:host=dxvv.myd.infomaniak.com;dbname=dxvv_gsfranchesmontagnesch1', 'dxvv_christopheJ', 'er3z4aet1234', array(PDO::MYSQL_ATTR_INIT_COMMAND => 'SET NAMES utf8'));
-if (isset($_FILES['photo'])) 
-	{
-	$source = $_FILES['photo']['tmp_name'];
-	$destination = '../images/'.$_FILES['photo']['name'];
-	if($_FILES['photo']['name']>0) {
-		die("erreur lors de la transmission du fichier");
-	}
-	if (!move_uploaded_file($source,$destination)) {
-		die("erreur lors du d�placement du fichier");
+/**
+ * Enregistre la photo envoyée depuis modif_camp.php.
+ *
+ * Seules de vraies images sont acceptées. Le nom et l'extension sont choisis
+ * ici, jamais par le visiteur : un fichier PHP ne peut donc pas être déposé.
+ */
+const TAILLE_MAX = 10 * 1024 * 1024; // 10 Mo
 
-	}
-	$photo = $_FILES['photo']['name'];
+const EXTENSIONS = [
+    IMAGETYPE_JPEG => 'jpg',
+    IMAGETYPE_PNG  => 'png',
+    IMAGETYPE_GIF  => 'gif',
+    IMAGETYPE_WEBP => 'webp',
+];
+
+function refuser($message)
+{
+    http_response_code(400);
+    header('Content-Type: text/plain; charset=utf-8');
+    exit($message);
 }
-else {
-	$photo = '';
+
+$fichier = $_FILES['photo'] ?? null;
+$page    = $_POST['page'] ?? '';
+
+if (!is_string($page) || $page === '') {
+    refuser('Page à modifier non précisée.');
 }
-	$req = $bdd->prepare('UPDATE `accueil` SET `photo`=? WHERE page=\''.$_POST["page"].'\'');
-$req->execute(array(
-	$photo
-	));
-	header("Location: modif_accueil.php") 
-?>
+if (!$fichier || $fichier['error'] === UPLOAD_ERR_NO_FILE) {
+    refuser('Aucune photo choisie.');
+}
+if (in_array($fichier['error'], [UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_FORM_SIZE], true) || $fichier['size'] > TAILLE_MAX) {
+    refuser('Photo trop lourde.');
+}
+if ($fichier['error'] !== UPLOAD_ERR_OK) {
+    refuser('Erreur lors de la transmission du fichier.');
+}
+
+// Le type est lu dans le contenu du fichier, pas dans son nom.
+$infos = @getimagesize($fichier['tmp_name']);
+if (!$infos || !isset(EXTENSIONS[$infos[2]])) {
+    refuser('Format refusé : envoyez une image JPG, PNG, GIF ou WebP.');
+}
+
+require_once __DIR__ . '/../includes/MysqlConnect.php';
+
+$photo = 'photo_' . bin2hex(random_bytes(8)) . '.' . EXTENSIONS[$infos[2]];
+if (!move_uploaded_file($fichier['tmp_name'], __DIR__ . '/../images/' . $photo)) {
+    refuser('Erreur lors du déplacement du fichier.');
+}
+
+$pdo->prepare('UPDATE `accueil` SET `photo`=? WHERE page=?')->execute([$photo, $page]);
+
+header('Location: modif_accueil.php');

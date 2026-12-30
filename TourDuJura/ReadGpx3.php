@@ -1,7 +1,9 @@
 <?php
   include("Header2021.php"); 
   /*************************** CONNECTION AVEC LA BASE DE DONNEES ***********************************/
-  $con = mysqli_connect('dxvv.myd.infomaniak.com', 'dxvv_christopheJ', 'er3z4aet1234');
+  require_once __DIR__ . '/../includes/config.php';
+  require_once __DIR__ . '/../includes/requete.php';
+  $con = mysqli_connect(HOSTNAME_DB, USER_DB, PASSWORD_DB);
    if (!$con)
   {
 		die('Could not connect: ' . mysql_error());
@@ -346,8 +348,8 @@ function check2(f1) {
 			
 				$ID =$datatxt[5];
 
-				$sql = 'SELECT * FROM TourDuJura  WHERE IDParcours=\''.$ID. '\'';
-				$result = mysqli_query($con,$sql);
+				$sql = 'SELECT * FROM TourDuJura  WHERE IDParcours=?';
+				$result = requetePreparee($con, $sql, [$ID]);
 				if ($result && mysqli_num_rows($result) > 0) {
 					while($donnees = mysqli_fetch_assoc($result)) {
 						?>
@@ -363,8 +365,8 @@ function check2(f1) {
 					}
 				}
 				 // Tout les déplacement prévu pour ce parcours  
-                $sql = 'SELECT * FROM TourDuJuraDeplacement  WHERE IDParcours=\''.$ID. '\'';
-				$result = mysqli_query($con,$sql);
+                $sql = 'SELECT * FROM TourDuJuraDeplacement  WHERE IDParcours=?';
+				$result = requetePreparee($con, $sql, [$ID]);
 				if ($result && mysqli_num_rows($result) > 0) {
 					while($donnees = mysqli_fetch_assoc($result)) {
 						

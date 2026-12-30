@@ -12,29 +12,18 @@
 
  <Div id="main">
 <div id="tournoi">
-<div class="title">Editions 2025</div>
+<div class="title">Le tournoi</div>
 <div class="paragraphe">
+	<center>
  <img id="images" src="images/Tournoi2025_2.jpg" style="height:300px;margin:auto;"></img>
-</div>
- <div class="title"><i class="fa fa-trophy"  style= "font-size: 30px;"></i>  Résultats 2025 : Petit tournoi </div>
-<div class="paragraphe">
-	<p> 1 : Les mouillés d'chaud</p>
-	<p> 2 : Très cru</p>
-	<p> 3 : Les Rugueux </p>
-	<!--<p><a href="pdf/Classement final petit tournoi2024.pdf"target="_blank">classement final  </a></p>
-	<a href="images/Vainqueur petit tournoi 2023.jpg"  class="lightbox"><img src="images/Vainqueur petit tournoi 2023.jpg"  width="600"></img></a>-->
-</div>
-<div class="title"><i class="fa fa-trophy"  style= "font-size: 30px;"></i>  Résultats 2025 : Grand Tournoi </div>
-<div class="paragraphe">
-	<p> 1 : FC Bayern Monique</p>
-	<p> 2 : les Rastas Rhockey </p>
-	<p> 3 : HC Lugano </p>
-	<!--<p><a href="pdf/Classement final grand tournoi2024.pdf"target="_blank">classement final </a></p>
-	<a href="images/Les finalistes du Grand Tournoi2024.jpg"  class="lightbox"><img src="images/Les finalistes du Grand Tournoi2024.jpg" width="600"></img></a>-->
+</center>
 </div>
 
 </div>
-<div class="title">Prochaine éditions </div>
+<div class="title">	<i class="fa fa-calendar-o"  style= "font-size: 35px;margin: 2px,5px;"></i>
+			
+				édition 2026
+			
 <div class="paragraphe">
 	<table style="width : 100%">
 		<tr >
@@ -42,7 +31,7 @@
 				<i class="fa fa-calendar-o"  style= "font-size: 35px;"></i>
 			</td>
 			<td>
-				samedi 20 novembre 2026
+				samedi 21 novembre 2026
 			</td>
 		</tr>
 		<tr style="Height : 20px">
@@ -63,7 +52,7 @@
 				</td>
 			<td>
 				Le tournoi  se déroulera en deux petits tournois </br></br>
-				premier tournoi :   2 adultes et 3 enfants 2009 et plus jeunes</br></br>
+				premier tournoi :   2 adultes et 3 enfants 2011 et plus jeunes</br></br>
 				deuxième tournoi :   4 adultes.
 				</br></br>
 			</td>
@@ -137,6 +126,22 @@
 			</td>
 		</tr>
 </table>
+ <div class="title"><i class="fa fa-trophy"  style= "font-size: 30px;"></i>  Résultats 2025 : Petit tournoi </div>
+<div class="paragraphe">
+	<p> 1 : Les mouillés d'chaud</p>
+	<p> 2 : Très cru</p>
+	<p> 3 : Les Rugueux </p>
+	<!--<p><a href="pdf/Classement final petit tournoi2024.pdf"target="_blank">classement final  </a></p>
+	<a href="images/Vainqueur petit tournoi 2023.jpg"  class="lightbox"><img src="images/Vainqueur petit tournoi 2023.jpg"  width="600"></img></a>-->
+</div>
+<div class="title"><i class="fa fa-trophy"  style= "font-size: 30px;"></i>  Résultats 2025 : Grand Tournoi </div>
+<div class="paragraphe">
+	<p> 1 : FC Bayern Monique</p>
+	<p> 2 : les Rastas Rhockey </p>
+	<p> 3 : HC Lugano </p>
+	<!--<p><a href="pdf/Classement final grand tournoi2024.pdf"target="_blank">classement final </a></p>
+	<a href="images/Les finalistes du Grand Tournoi2024.jpg"  class="lightbox"><img src="images/Les finalistes du Grand Tournoi2024.jpg" width="600"></img></a>-->
+</div>
 
 <div class="title"><i class="fa fa-trophy"  style= "font-size: 30px;"></i>  Résultats 2024 : Petit tournoi </div>
 <div class="paragraphe">

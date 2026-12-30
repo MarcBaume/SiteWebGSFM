@@ -1,578 +1,601 @@
-﻿
-body
-{
-   width: auto;
-  margin: auto;
-  min-width: fit-content;
-	font-size:16px;
-	font-family: Oldenburg, Times,arial;
-	margin:0 auto; /* Pour centrer notre page */
-   margin-top: 0px; /* Pour éviter de coller avec le haut de la fenêtre du navigateur. Essayez d'enlever pour voir ! */
-   margin-bottom: 20px;    /* Idem pour le bas du navigateur */
-   background: #d9f2ff;
-   background-position: center;
-   background-attachment:fixed; /* fond d'écran fixe*/
+/* ==========================================================================
+   GSFM - feuille de style principale
+   1. Variables        5. Contenu
+   2. Base             6. Formulaires
+   3. En-tête          7. Tableaux
+   4. Menu             8. Accueil (index.php)
+   ========================================================================== */
+
+/* 1. Variables ============================================================= */
+:root {
+    --bleu: #1e8ac2;
+    --bleu-vif: #00b4ff;
+    --bleu-fonce: #013a59;
+    --bleu-pale: #d9f2ff;
+    --voile-bleu: rgba(36, 174, 232, 0.25);
+    --voile-gris: rgba(90, 90, 90, 0.5);
+    --ombre: 5px 5px 5px var(--bleu-fonce);
 }
 
+/* 2. Base ================================================================== */
+body {
+    width: auto;
+    min-width: fit-content;
+    margin: 0 auto 20px;
+    font-family: Oldenburg, Times, arial;
+    font-size: 16px;
+    background: var(--bleu-pale);
+    background-position: center;
+    background-attachment: fixed;
+}
 
+p {
+    padding: 10px;
+    background: var(--voile-bleu);
+}
 
-#tournoi td
-{
+table {
+    border-spacing: 0;
+}
+
+fieldset {
+    width: 90%;
+    margin: 5%;
+    border: none;
+    border-image: url("../images/border.png") 30 30 repeat;
+    border-radius: 9px;
+}
+
+/* 3. En-tête =============================================================== */
+.entete {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 1.25em 0 3.75em;
+}
+
+.entete-logo {
+    width: 400px;
+}
+
+.entete-nav {
+    display: flex;
+}
+
+.entete-news {
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-content: start;
+}
+
+.entete-news .titleNews,
+.entete-news .paragrapheNews {
+    display: flow-root;
+    margin: 0;
+    align-content: center;
+}
+
+.icone {
+    font-size: 35px;
+}
+
+.bouton {
+    display: block;
+    float: right;
+    align-content: center;
+    width: 100px;
+    height: 100px;
+    margin: 20px;
+    border-radius: 20px;
+    box-shadow: var(--ombre);
+    font-size: 24px;
+    text-align: center;
+    color: white;
+    background: var(--bleu);
+}
+
+.bouton .fa {
+    font-size: 40px;
+}
+
+.titleNews {
+    margin: 0;
+    padding: 15px;
+    border: 2px solid #555;
+    border-radius: 10px 0 0 10px;
+    box-shadow: var(--ombre);
+    font-size: 120%;
+    font-weight: bold;
+    color: white;
+    background: var(--bleu);
+}
+
+.paragrapheNews {
+    margin: 10px;
+    padding: 10px;
+    border: 2px solid var(--bleu-fonce);
+    border-radius: 0 10px 10px 0;
+    box-shadow: var(--ombre);
+    font-size: 100%;
+    font-weight: normal;
+    color: black;
+    background: var(--bleu-pale);
+}
+
+/* 4. Menu ================================================================== */
+#menu {
+    display: block;
+    width: auto;
+    height: auto;
+    margin: 0 auto;
+    overflow: hidden;
+}
+
+#menuDeroulant,
+#menuDeroulant .sousMenu {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    list-style-type: none;
+}
+
+#menuDeroulant .sousMenu {
+    display: none;
+}
+
+#corps li {
+    display: block;
+    width: 200px;
+    height: 40px;
+    margin: 0 auto;
+    overflow: hidden;
+    color: black;
+    list-style-type: none;
+}
+
+#menuDeroulant li {
+    position: relative;
+    float: left;
+    width: 14%;
+    height: 50px;
+    margin: 1.3%;
+    border-radius: 10px;
+    vertical-align: middle;
+    text-decoration: none;
+    color: #000;
+    background-color: var(--bleu-vif);
+    cursor: pointer;
+}
+
+#menuDeroulant li:hover {
+    background: #f2462e;
+}
+
+#menuDeroulant li:active {
+    background: #5f879d;
+}
+
+#menuDeroulant li a {
+    position: absolute;
+    top: 50%;
+    display: block;
+    width: 100%;
+    margin: 0;
+    text-decoration: none;
+    color: #000;
+    transform: translateY(-50%);
+}
+
+#menuDeroulant .sousMenu li a:hover {
+    background-color: #f2462e;
+    background-image: none;
+}
+
+/* 5. Contenu =============================================================== */
+.title {
+    margin: 10px 10px 0;
+    padding: 15px 15px 15px 30px;
+    border: 2px solid var(--bleu-fonce);
+    border-radius: 10px 10px 0 0;
+    box-shadow: 5px 10px 5px var(--bleu-fonce);
+    font-size: 130%;
+    font-weight: bold;
+    color: white;
+    background: var(--bleu);
+}
+
+.title table {
+    border-collapse: collapse;
+}
+
+.title td {
     padding: 10px;
 }
-#tournoi tr
-{
-    background: #b8e3fa;
+
+.title2 {
+    margin: 10px;
+    padding: 10px;
+    border: 0;
+    font-size: 5em;
+    font-weight: bold;
+    list-style-type: none;
+    background: #b3f3fa;
 }
 
-
-.ImgVignette
-{
-	font-weight: bold;
-	font-size: 120%;
-	margin : 10px;	
-	border-radius: 0px 10px 0px 10px;
-background: #BBBBBB;
- color: white;
- padding :5px;
+.titleCenter {
+    margin: 20px 10px 5px;
+    padding: 10px;
+    font-size: 120%;
+    font-weight: bold;
+    text-align: center;
+    background: var(--bleu-vif);
 }
 
-.img
-{
-	 width: auto;
-}
- .label 
- {
-  margin-left: 40%;
-	display: block;
-	width: 250px;
-	float: left;
- }
- .titleNews
-{
-	padding : 10px;
-	font-weight: bold;
-	font-size: 120%;
-	margin : 0px;
-	padding: 15px;
-	border-radius: 10px 0px 0px 10px;
-	box-shadow:5px 5px 5px #013a59;
-background: #1e8ac2;
- color: white;
- border: 2px solid #555;
-}
-.title
-{
-	padding : 10px;
-	font-weight: bold;
-	font-size: 130%;
-	margin : 10px;
-	margin-bottom: 0px;
-	padding: 15px;
-	border-radius: 10px 10px 0px 0px;
-	box-shadow:5px 10px 5px #013a59;
-background: #1e8ac2;
- color: white;
- border: 2px solid #013a59;
-	padding-left : 30px;
+.paragraphe,
+.paragraphe2 {
+    margin: 10px;
+    padding: 10px;
+    border: 2px solid var(--bleu-fonce);
+    border-radius: 0 0 10px 10px;
+    box-shadow: var(--ombre);
+    font-size: 100%;
+    font-weight: normal;
+    color: black;
+    background: var(--bleu-pale);
 }
 
-.imgIndex
-{
-	font-weight: bold;
-	font-size: 120%;
-	margin : 10px	;
-	margin-top : 0px;
-	margin-bottom: 0px;
-	border-radius: 10px 0px 10px 0px;
-background: #BBBBBB;
- color: white;
- border: 2px solid #555;
+.paragraphe2 {
+    border-color: #034d74;
+    background: linear-gradient(to top, #00a6ff, 90%, var(--bleu-fonce));
 }
 
-.paragrapheNews
-{
-	padding : 10px;
-    border-radius: 0px 10px 10px 0px;
-	font-weight: normal;
-	font-size: 100%;
-	box-shadow:5px 5px 5px #013a59;
-	margin : 10px;
-background: #d9f2ff;
- color: black;
-	padding : 10px;
-    border: 2px solid #013a59;
-}
-
-.paragraphe
-{
-	padding : 10px;
-    border-radius: 0px 0px 10px 10px;
-	font-weight: normal;
-	font-size: 100%;
-	box-shadow:5px 5px 5px #013a59;
-	margin : 10px;
-background: #d9f2ff;
- color: black;
-	padding : 10px;
-    border: 2px solid #013a59;
-}
-
-.bouton
-{
-	align-content: center;
-	text-align: center;
-	display: block; 
-	float:right;
-	border-radius: 20px;
-	Color: white ; 
-	font-size: 24px;
-	margin:20px;
-	width: 100px;
-	height: 100px;
-	box-shadow:5px 5px 5px #013a59;
-	background: #1e8ac2;
-}
-.paragraphe2
-{
-	box-shadow:5px 5px 5px #013a59;
-	padding : 10px;
-    border-radius: 0px 0px 10px 10px;
-	font-weight: normal;
-	font-size: 100%;
-	margin-top:0px;
-	margin : 10px;
-background: linear-gradient(to top, #00a6ff,90%, #013a59);
- color: black;
-	padding : 10px;
-    border: 2px solid #034D74;
-}
-
-
-.titleCenter
-{
-	margin : 10px;
-	text-align: center;
-	padding : 10px;
-	font-weight: bold;
-	font-size: 120%;
-	margin-top: 20px;
-	margin-bottom: 5px;
-background: #00b4ff;
-}
-.title2
-{
-	margin : 10px;
-	padding : 10px;
-	font-weight: bold;
-	font-size: 5em;
-	margin-top: 10px;
-	margin-bottom: 10px;
-list-style-type: none;
- border: 0;
-	margin-top: 10px;
-	margin-bottom: 10px;
-background: #b3f3fa;
-}
-.boldText{
+.boldText {
     font-weight: bold;
 }
 
-
-#Information fieldset 
- {
-  background: rgba(36, 174,232, 0.10); /* Une couleur de fond pour le corps */
-  border : none;
-	margin-top: 20px; 
- }
-
-#Information table
- {
-  margin-top:15px;
-   text-align: Left;
- background: rgba(36, 174,232, 0.25); /* Une couleur de fond pour le corps */
- }
-#image
-{
-/*margin: auto; */
-  margin: 0 auto;
- margin-top: 10px;
-  margin-bottom: 10px;
-width: auto;
- position: center;
-	height: 300px;
-	background:  url("../images/membre4.png")100%  0 no-repeat;
- background-position:  center ;
+.img {
+    width: auto;
 }
-#en_tete
-{
-  margin: 0 auto;
- margin-top: 10px;
-width: auto;
 
-}
-#info fieldset
-{
-border: none;
-border-bottom:1px solid #C0C0C0;
-text-align: left;
-padding: 10px;
-}
-#event tr
-{
- background: #C0C0C0;
-}
-#menu
-{ 
-
-    margin: 0 auto;
-	 margin-top:10;
+.imgCenter {
     display: block;
-	position:center;
-    overflow: hidden;
-	width: auto;
-	height: auto;
-	
-	/*height: 40px;
-     background: #00b4ff rgba(48, 48, 48, 0.8); /* Une couleur de fond pour le corps */
+    width: 75%;
+    margin-left: auto;
+    margin-right: auto;
 }
-#menuDeroulant
-{
- list-style-type: none;
- margin: 0;
- padding: 0;
- border: 0;
+
+.imgIndex {
+    margin: 0 10px;
+    border: 2px solid #555;
+    border-radius: 10px 0;
+    font-size: 120%;
+    font-weight: bold;
+    color: white;
+    background: #bbb;
 }
-#menuDeroulant li
-{
- float: left;
+
+.ImgVignette {
+    margin: 10px;
+    padding: 5px;
+    border-radius: 0 10px;
+    font-size: 120%;
+    font-weight: bold;
+    color: white;
+    background: #bbb;
 }
-#corps li
-{
-color: black;
-  margin: 0 auto;
+
+#en_tete {
+    width: auto;
+    margin: 10px auto 0;
+}
+
+#image {
+    width: auto;
+    height: 300px;
+    margin: 10px auto;
+    background: url("../images/membre4.png") center no-repeat;
+}
+
+#corps {
+    width: auto;
+    margin: 0 auto 20px;
+    padding: 1px;
+    text-align: left;
+    color: black;
+    background-position: center;
+}
+
+#int_corps {
+    padding: 10px;
+}
+
+#main {
+    margin: 10px;
+    padding: 2px 0 2px 10px;
+    border: none;
+    border-radius: 10px;
+    background: var(--voile-gris);
+}
+
+#news {
+    float: right;
+    width: 250px;
+    margin: 15px 15px 5px 5px;
+    padding: 0;
+    border: none;
+    border-radius: 10px;
+    background: var(--voile-gris);
+}
+
+#main fieldset,
+#news fieldset {
+    border: 1px;
+    border-radius: 9px;
+    background: url("../images/fond_fieldset4.jpg");
+}
+
+#main fieldset {
+    margin: 10px;
+}
+
+#news fieldset {
+    width: 217px;
+}
+
+#info fieldset {
+    padding: 10px;
+    border: none;
+    border-bottom: 1px solid #c0c0c0;
+    text-align: left;
+}
+
+#info li {
     display: block;
-	position:center;
-    overflow: hidden;
-	width: 200px;
-	height: 40px;
-list-style-type: none;/* enleve puce*/
-}
-#menuDeroulant .sousMenu
-{
-display: none;
-list-style-type: none;/* enleve puce*/
- margin: 0;
- padding: 0;
- border: 0;
+    float: left;
+    width: 150px;
+    height: 55px;
+    margin: auto;
+    padding: 0;
+    border: 1px solid #fff;
+    vertical-align: middle;
+    text-align: center;
+    text-decoration: none;
+    color: black;
+    background: url("../images/bouton3.png");
 }
 
-#info li
-{
-color: white;
- vertical-align: middle;
- text-decoration: none;
- color: black;
-	 height: 55px;
-
-	background:  url("../images/bouton3.png") ;	
- display: block;
- margin: auto;
- margin-top: auto;
- margin-bottom: auto;
- padding:20px;
-width: 150px;
-
- float: left;
- padding: 0;
- border: 1px solid #fff;
- text-align : center;
-}
-#info li a:link, #info li a:visited
-{
- vertical-align: middle;
-color: black;
- text-decoration: none;
-}
-#menuDeroulant  li 
-{
-	margin: 1.3%;
- height: 50px;
-width:14%;
- text-decoration: none;
- COLOR: #000;
- height:50px;
- vertical-align:middle;
-  background-color: #00b4ff;
-   border-radius: 10px;
-   cursor: pointer;
-   position: relative;
-
+#info li a:link,
+#info li a:visited {
+    vertical-align: middle;
+    text-decoration: none;
+    color: black;
 }
 
-#menuDeroulant li:hover { background: #F2462E; }
-#menuDeroulant li:active { background: #5F879D; }
-#menuDeroulant li a {
-	margin: 0;
-	display: block;
-	width: 100%;
-	text-decoration: none;
-	position: absolute;
-	top: 50%;
-	transform: translateY(-50%);
-	 COLOR: #000;
+#Information fieldset {
+    margin-top: 20px;
+    border: none;
+    background: rgba(36, 174, 232, 0.10);
 }
 
-
-#menuDeroulant .sousMenu li a:hover
-{
- background-image: none;
- background-color: #F2462E;
+#Information table {
+    margin-top: 15px;
+    text-align: left;
+    background: var(--voile-bleu);
 }
-#resultat h3
-{
-text-align: left;
-}
-#corps
-{
 
-	
+#Information p {
+    padding: 10px;
+}
+
+#resultat h3 {
+    text-align: left;
+}
+
+#font_page {
+    bottom: 0;
+    display: block;
+    width: auto;
+    margin: 0;
+    font-size: 10px;
+    text-align: center;
+}
+
+/* 6. Formulaires =========================================================== */
+.label {
+    display: block;
+    float: left;
+    width: 250px;
+    margin-left: 40%;
+}
+
+#formulaire {
+    text-align: left;
+}
+
+#formulaire p {
+    background: #c0c0c0;
+}
+
+#formulaire label {
+    display: block;
+    float: left;
+    width: 210px;
+    margin-left: 20px;
+}
+
+#formulaire input {
+    margin-left: 100px;
+}
+
+#step label {
+    display: block;
+    float: left;
+    width: 100px;
+}
+
+#step input,
+#step textarea {
+    background-color: #ccc;
+}
+
+#image input {
+    background-color: #fff;
+}
+
+/* 7. Tableaux ============================================================== */
+#tournoi td {
+    padding: 10px;
+}
+
+#tournoi tr {
+    background: #b8e3fa;
+}
+
+#event tr {
+    background: #c0c0c0;
+}
+
+#TableauResulat,
+#TableauResulat table,
+#TableauCat table {
+    width: auto;
+}
+
+#TableauResulat table,
+#TableauCat table {
+    margin: 10px;
+}
+
+#TableauResulat table,
+#tabinfo table {
+    border-collapse: collapse;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+#TableauResulat table {
+    font-size: 12px;
+}
+
+#tabinfo table {
+    margin-top: 10px;
+}
+
+#TableauResulat th,
+#TableauCat th,
+#tabinfo th {
+    height: 30px;
+    border-bottom: 1px solid #ddd;
+    text-align: left;
+}
+
+#TableauResulat th,
+#TableauCat th {
+    width: auto;
+    padding-left: 20px;
+}
+
+#TableauResulat th,
+#tabinfo th {
+    color: white;
+    background-color: var(--bleu);
+}
+
+#TableauResulat td,
+#TableauCat td,
+#tabinfo td {
+    height: 15px;
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+    text-align: left;
+}
+
+#TableauResulat td,
+#TableauCat td {
+    width: auto;
+}
+
+#TableauResulat tr {
+    table-layout: fixed;
+}
+
+#TableauResulat tr:nth-child(even),
+#TableauCat tr:nth-child(even),
+#tabinfo tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+/* 8. Accueil (index.php) =================================================== */
+.diaporama {
+    display: block;
+    height: 300px;
+    margin: auto;
+}
+
+/* Les blocs titre + contenu sont collés l'un à l'autre. */
+.evenement > *,
+.entrainements > *,
+.entrainement > *,
+.lien-club > * {
+    margin: 0;
+}
+
+.calendrier {
+    box-sizing: border-box;
+    width: 80%;
+    min-width: min-content;
     margin: 0 auto;
-
-width: auto;
- text-align: left; /* Pour centrer le titre */
-/*margin-top: 15px;*/
-  position: center;
-   margin-bottom: 20px; /* Ca c'est pour éviter que le corps colle trop au pied de page en-dessous */
-   padding: 1px; /* Pou éviter que le texte à l'intérieur du corps ne colle trop à la bordure */
-   color: Black;
-/* background: rgba(255, 255, 255, 0.5);   Une couleur de fond pour le corps */
-  background-position: center;
-  /* border: 1px solid #ffffff;*/
-
 }
 
- #formulaire
- {
-
- text-align: left;
- }
-#formulaire p
- {
-
- background: #C0C0C0;
- 
- }
- #formulaire  label 
- {
-  margin-left: 20px;
-	display: block;
-	width: 210px;
-	float: left;
- }
- #formulaire input
- {	
-
-  margin-left:100px;
-
- }
-#int_corps
-{
- margin: 10;
- padding: 10px;
- }
-#news
-{
-margin:5px;
-padding: 0px; 
-float: right;
-/*position:absolute;*/
- border-radius: 10px;
- margin-top: 15px;
-margin-right:15px;
-width:250px; 
-border: none;
-
-  background: rgba(90, 90, 90, 0.5); /* Une couleur de fond pour le corps */
-	}
-	.imgCenter
- {
-	 display: block;
-  margin-left: auto;
-  margin-right: auto;
-  width: 75%;
-
- }
-#main
-{
-margin:10px;
-padding-left: 10px; 
-padding-bottom: 2px; 
-padding-top: 2px; 
-position: center;
-border-radius: 10px;
-border: none;
-
-  background: rgba(90, 90, 90, 0.5); /* Une couleur de fond pour le corps */
-
-	}
-	#main	 fieldset
-{
-	border: 1px;
-	position : center;
-	margin : 10px;
-border-radius: 9px;
-background:  url("../images/fond_fieldset4.jpg") ;	
-
-}
-#news	 fieldset
-{
-	border: 1px;
-width:217px; 
-border-radius: 9px;
-background:  url("../images/fond_fieldset4.jpg") ;	
-}
- fieldset
-{
-	width : 90%;
-	border: none;
-	border-image: url("../images/border.png") 30 30 repeat;
-border-radius: 9px;
-margin : 5%;
-
-}
-#TableauResulat 
-{
-	 width: auto;
-}
-#TableauResulat table
-{
-	margin:10px;
-	font-size: 12px;
-/*	    table-layout: fixed;*/
-   width: auto;
-     border-collapse: collapse;
- font-family: Arial, Helvetica, sans-serif;
-}
-table
-{
-	border-spacing: 0px;
-
-}
-#TableauResulat th
-{
-width:auto;
-padding-left : 20px;
-    background-color: #1e8ac2 ;
-    color: white;
-  height: 30px;
-    text-align: left;
-	  border-bottom: 1px solid #ddd;
+/* min-width : la carte s'élargit plutôt que de laisser déborder l'image. */
+.evenement {
+    width: 81%;
+    min-width: min-content;
+    margin: 10px auto 0;
 }
 
-#TableauResulat td
-{
-	width:auto;
-  height: 15px;
-  padding-left : 20px;
-    padding: 10px;
-    text-align: Left;
- border-bottom: 1px solid #ddd;
-}
-#TableauResulat tr:nth-child(even) {background-color: #f2f2f2;}
-#TableauResulat tr
-{
-
-table-layout: fixed;
-}
-#TableauCat table
-{
-width:auto;
-margin : 10px;
-
-}
-#TableauCat th
-{
-width:auto;
-padding-left : 20px;
-  height: 30px;
-    text-align: left;
-	  border-bottom: 1px solid #ddd;
-}
-#TableauCat td
-{
-	width:auto;
-  height: 15px;
-  padding-left : 20px;
-    padding: 10px;
-    text-align: Left;
- border-bottom: 1px solid #ddd;
-}
-#TableauCat tr:nth-child(even) {background-color: #f2f2f2;}
-#step label
-{
-	display: block;
-	width: 100px;
-	float: left;
-}
-#step input, #step textarea
-{
-background-color: #CCCCCC;
-}
-#image input
-{background-color:#FFFFFF;
-}
-#Information p 
- {
-	   position: center;
-  padding: 10px;
-  /*background: rgba(36, 174,232, 0.25);  Une couleur de fond pour le corps */
- }
- p 
- {
-  padding: 10px;
-  background: rgba(36, 174,232, 0.25);  /*Une couleur de fond pour le corps */
- }
-#font_page
-{
-margin: 0; 
-display: block ; 
-text-align: right; 
-position:absolut; 
- text-align: center; /* Pour centrer le titre */
-font-size: 10px;
-width:auto;
- bottom: 0;
-
+.evenement-corps {
+    display: flex;
+    align-items: center;
 }
 
-#tabinfo table
-{
-	margin-top : 10px;
-     border-collapse: collapse;
- font-family: Arial, Helvetica, sans-serif;
+.evenement-colonne {
+    flex: 1 1 50%;
 }
-#tabinfo th
-{
-    background-color: #1e8ac2 ;
-    color: white;
-  height: 30px;
-    text-align: Left;
-	  border-bottom: 1px solid #ddd;
+
+.evenement .ImgVignette {
+    width: 500px;
 }
-#tabinfo td
-{
-  height: 15px;
-    padding: 10px;
-    text-align: Left;
- border-bottom: 1px solid #ddd;
+
+/* Grille « icône + texte » */
+.infos {
+    display: grid;
+    grid-template-columns: 52px auto;
+    align-items: center;
+    width: fit-content;
 }
-.title table
-{
-    border-collapse : collapse;
+
+.lien-info {
+    color: inherit;
 }
-.title td
-{
-    padding: 10px;
+
+.entrainements {
+    width: 90%;
+    margin: 40px auto 0;
 }
-#tabinfo tr:nth-child(even) {background-color: #f2f2f2;}
+
+.entrainement {
+    display: inline-block;
+    width: 400px;
+    margin: 10px;
+}
+
+.lien-club {
+    display: block;
+    width: 80%;
+    margin: 40px auto 0;
+    text-decoration: none;
+}
+
+.lien-club img {
+    width: 500px;
+}

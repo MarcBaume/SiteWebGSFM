@@ -13,6 +13,26 @@
  <h3> Album photo </h3>
  </div>
  <Div id="main">
+  <h2> 2026 Course des Franches </h2>
+ <fieldset>
+
+
+ <a href="https://photos.app.goo.gl/2tcSbt5NL5YJcaZK8" 
+ class="lightbox"target="_blank"><img src="photo/cf26-en.jpg"  Height=170px alt="" title="Cliquez pour agrandir" /></a><a>   </a>
+   <a href="https://photos.app.goo.gl/4u6Vkh8ND7JXL6vWA" 
+   class="lightbox"target="_blank"><img src="photo/cf26-poi.jpg"  Height=170px alt="" title="Cliquez pour agrandir" /></a><a>    </a>
+    <a href="https://photos.app.goo.gl/DDU8Xth7gneMe8es6" 
+    class="lightbox"target="_blank"><img src="photo/cf26-ad.jpg"  Height=170px alt="" title="Cliquez pour agrandir" /></a><a>   </a>
+    <a href="https://photos.app.goo.gl/S7me36CvjZqwgYpj6" 
+    class="lightbox"target="_blank"><img src="photo/cf26-ad2.jpg"  Height=170px alt="" title="Cliquez pour agrandir" /></a><a>   </a>
+     <a href="https://photos.app.goo.gl/fA2oKJuijPEEw6xS7" 
+    class="lightbox"target="_blank"><img src="photo/cf26-ad3.jpg"  Height=170px alt="" title="Cliquez pour agrandir" /></a><a>   </a>
+  
+    <a href=" https://photos.app.goo.gl/yfkHCKMRaVhiQmug8" 
+    class="lightbox"target="_blank"><img src="photo/cf26-pod.jpg"  Height=170px alt="" title="Cliquez pour agrandir" /></a><a>   </a>
+
+ 
+ </fieldset>
    <h2> 2025 </h2>
  <fieldset>
 

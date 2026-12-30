@@ -1,5 +1,7 @@
 <?php
-	$con = mysqli_connect('dxvv.myd.infomaniak.com', 'dxvv_christopheJ', 'er3z4aet1234');
+	require_once __DIR__ . '/../includes/config.php';
+	require_once __DIR__ . '/../includes/requete.php';
+	$con = mysqli_connect(HOSTNAME_DB, USER_DB, PASSWORD_DB);
  
 	// Nombre de coureur dans la base de donnée
 	mysqli_select_db($con ,'dxvv_jurachrono' );
@@ -8,17 +10,18 @@
    
 
  $sql = 'INSERT INTO Position2 (`Nom`,`Prenom`,`Localite`)
-    VALUES
-	(
-	"'.$_REQUEST['Lng'].'", 
-	"'.$_REQUEST['Lat'].'", 
-	"'.$_REQUEST['Heure'].'");';
+    VALUES (?, ?, ?)';
+ $valeurs = [
+    $_REQUEST['Lng'] ?? '',
+    $_REQUEST['Lat'] ?? '',
+    $_REQUEST['Heure'] ?? '',
+ ];
 
     // Requette Sql
 	if (mysqli_query($con,$sql2))
   {
  
-    if (mysqli_query($con,$sql))
+    if (requetePreparee($con, $sql, $valeurs))
     {
       print( 1);
     }
@@ -30,7 +33,7 @@
 else
   {
     print( -1);
-  echo "Error insert : Informations" . mysql_error();
+  echo "Error insert : Informations" . mysqli_error($con);
   }  
 
 ?>

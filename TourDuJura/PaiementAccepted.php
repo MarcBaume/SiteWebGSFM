@@ -13,16 +13,19 @@
 	<h3> Merci pour le paiement du tirage au sort : <?php echo $_GET["nom"] . " ".$_GET["prenom"]?> </h3>
 	</br> 
 	<?php
-	$con = mysqli_connect('dxvv.myd.infomaniak.com', 'dxvv_christopheJ', 'er3z4aet1234');
+	require_once __DIR__ . '/../includes/config.php';
+	require_once __DIR__ . '/../includes/requete.php';
+	$con = mysqli_connect(HOSTNAME_DB, USER_DB, PASSWORD_DB);
 	mysqli_select_db($con ,'dxvv_jurachrono' );
 	$sql = 'INSERT INTO Tirage (`Nom`, `Prenom`,`Email`,`Remarque`,`Temps`)
-	VALUES
-	("'.$_GET["nom"].'", 
-	"'.$_GET["prenom"].'",
-	"'.$_GET["email"].'",
-	"'.$_GET["Remarque"].'",
-	"'.$_GET["temps"].'");';
-	$result = mysqli_query($con,$sql);
+	VALUES (?, ?, ?, ?, ?)';
+	$result = requetePreparee($con, $sql, [
+		$_GET['nom'] ?? '',
+		$_GET['prenom'] ?? '',
+		$_GET['email'] ?? '',
+		$_GET['Remarque'] ?? '',
+		$_GET['temps'] ?? '',
+	]);
 ?>
 		 <a style="background:#dfdfdf ; Padding:10px ;color:black"  href="https://www.gsfranches-montagnes.ch/TourDuJura/index.php">
 			Retour au site Web
