@@ -1,100 +1,65 @@
- <!DOCTYPE html >
-<html >
-<?php include("head.php"); ?>
-<body>
+<?php
+$titrePage = 'Le Club';
 
-<?php include("menu_vertical.php"); ?> 
+$comite = [
+    ['Président', 'Patrick Jeanbourquin', '078/629.55.74', 'jeanbourquin_p@yahoo.fr', ''],
+    ['Vice Président', 'Claude Oeuvray', '078/862.89.57', '', ''],
+    ['Trésorier', 'Michel Joly', '079/276.42.19', '', ''],
+    ['Secrétaire', 'Noémie Montagnat-Rentier', '078/612.60.03', '', 'Renseignements inscriptions au club adultes'],
+    ['Responsable promotion du club', 'Céline Dubois', '079/355.82.60', '', 'Renseignements entraînements, JS, inscriptions au club des enfants'],
+    ['Responsable communication / Informations', 'Mavi Garcia', '076/331.31.02', '', ''],
+];
+?>
+<!DOCTYPE html>
+<html lang="fr">
+<?php include __DIR__ . '/head.php'; ?>
 
-<Div id="corps">
+<main class="page">
+    <h1>Le club</h1>
 
+    <div class="carte evenement">
+        <div class="evenement-texte">
+            <p>Nous sommes un groupe pratiquant principalement la course à pied. Le groupe est ouvert aux enfants et aux adultes.</p>
+            <p>Si vous avez envie de vous entraîner avec une bonne équipe, nous serons ravis de vous accueillir.</p>
+            <a class="bouton-lien" href="formulaire_club.php">Formulaire d'inscription</a>
+        </div>
+        <a class="evenement-image" href="images/img_accueil2.jpg"><img src="images/img_accueil2.jpg" width="1200" height="800" alt="Les membres du club"></a>
+    </div>
 
-<div class="title">Le club </div>
-<Div class="paragraphe2">
+    <section class="section" id="contacts">
+        <h2>Contacts</h2>
+        <p><a href="mailto:information.gsfm@gmail.com">information.gsfm@gmail.com</a></p>
+        <div class="grille">
+            <?php foreach ($comite as [$fonction, $nom, $telephone, $email, $remarque]): ?>
+                <article class="carte">
+                    <p class="fonction"><?= $fonction ?></p>
+                    <h3><?= $nom ?></h3>
+                    <ul class="infos">
+                        <li><i class="fa fa-phone" aria-hidden="true"></i> <a href="tel:<?= preg_replace('/\D/', '', $telephone) ?>"><?= $telephone ?></a></li>
+                        <?php if ($email): ?>
+                            <li><i class="fa fa-envelope-o" aria-hidden="true"></i> <a href="mailto:<?= $email ?>"><?= $email ?></a></li>
+                        <?php endif; ?>
+                    </ul>
+                    <?php if ($remarque): ?><p class="remarque"><?= $remarque ?></p><?php endif; ?>
+                </article>
+            <?php endforeach; ?>
+        </div>
+    </section>
 
-<a>
-<p>	 Nous sommes un groupe pratiquant principalement la course pied.</br>
-Le groupe est ouvert aux enfants et aux adultes. </br></br>
-	Si vous avez envie de vous entraîner avec une bonne équipe,
-	nous serons ravis de vous accueillir.</br></br></p>
-	<center>
-	<a href="images/img_accueil2.jpg"  class="lightbox"><img src="images/img_accueil2.jpg"  width="800"></img></a>
-	</br>
+    <section class="section">
+        <h2>Liens</h2>
+        <div class="boutons">
+            <a class="bouton-lien secondaire" href="http://www.letropheejurassien.ch" target="_blank" rel="noopener">Trophée Jurassien</a>
+            <a class="bouton-lien secondaire" href="http://www.4foulees.ch" target="_blank" rel="noopener">4 Foulées</a>
+            <a class="bouton-lien secondaire" href="http://juradefi.ch/" target="_blank" rel="noopener">Jura Défi</a>
+        </div>
+    </section>
 
-	
+    <?php include __DIR__ . '/sponsors.php'; ?>
 
-		<a href="formulaire_club.php">formulaire d'inscription club.</a>
-	<!--	</br> </br>
-			<a href="formulaire_maillot.php">formulaire Commande Maillot</a>-->
-</div>
+    <p class="lien-admin"><a href="admin/zone_admin.php"><i class="fa fa-lock" aria-hidden="true"></i> Zone administrateurs</a></p>
+</main>
 
-
-<div class="title">Contacts</div>
-<div class="paragraphe">
-<b> </b></br> 
-
-information.gsfm@gmail.com </br>  
-
-</br><b>
-<span style="text-decoration: underline;"> Président</span>
-</b></br> 
-
-Patrick Jeanbourquin</br>
-078/629.55.74</br>
-
-jeanbourquin_p@yahoo.fr   </br>  
-</br>  
-<b>
-<span style="text-decoration: underline;">Vice Président</span>
-</b> </br>
-Claude Oeuvray </br>
-078/862.89.57    </br>  
- 
-</br>  
-
-<b><span style="text-decoration: underline;">Trésorier</span> </b></br>
-Michel Joly </br>
-079/276.42.19  </br>  
-</br>  
-<b><span style="text-decoration: underline;">Secrétaire</span> </b></br>
-Noémie Montagnat-Rentier</br>
-(renseignements inscriptions au club adultes)</br>
-078/612.60.03 </br>
-</br>
-<b><span style="text-decoration: underline;">Responsable promotion du club</span>  </b>  </br>  
-Céline Dubois  </br>  
-(renseignements entraînements, JS, inscriptions au club des enfants) 
-079/355.82.60   </br>  
-
-</br>
-
-<b><span style="text-decoration: underline;"> Responsable communication / Informations</span>  </b>  </br>  
-Mavi Garcia    </br>  
-076/331.31.02    </br>  
-
-</div>
-	<Div id="main">
-
-<h1>Liens</h1>
-<fieldset>
-<p><li><a href="http://www.letropheejurassien.ch"target="_blank">Trophée Jurassien</a></li></p>
-
-<p><li><a href="http://www.4foulees.ch"target="_blank">4 Foulées</a></li></p>
-
-<p><li><a href="http://juradefi.ch/"target="_blank">Jura Défi</a></li></>
-<a href="admin/zone_admin.php"><img style="float: Right" src="images/admin.png"  WIDTH=40px HEIGHT=40px title="Zone administrateurs"></a> 
- </BR>  
-
-</fieldset>
- </div>
- <div class="title">Sponsors club</div>
-
-<img style="margin-left: 10%;margin-right: 10%; width:80%;" src="images/SponsorsClub.jpg"   alt=""  /></a>
-
-
- <?php include ("footer.php"); ?>
- </div>
-
- </body>
-
+<?php include __DIR__ . '/footer.php'; ?>
+</body>
 </html>
-

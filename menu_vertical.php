@@ -1,41 +1,25 @@
+<?php
+/**
+ * Menu principal. Il est affiché par head.php ; les anciennes pages qui
+ * l'incluent encore elles-mêmes ne l'affichent pas une deuxième fois.
+ */
+if (defined('MENU_AFFICHE')) {
+    return;
+}
+define('MENU_AFFICHE', true);
 
-   <div id="menu">
-    
-   <center>
-   <ul id="menuDeroulant">
-    <li >
- <a href="https://defichrono.ch/informations2023.php?NbrEtape=1&DateCourse=2025-06-13&Etape=1&NomCourse=Course+des+Franches&ID=106">Course des Franches</a>
- </li>
- <li >
- <a href="club.php">Le Club</a>
- </li>
-<!--<li><a href="formulaire.php">Inscriptions</a></li>
- <li><a href="resultat.php">R�sultats</a></li>
- <li> 
-    <li >
- <a href="TourDuJura/index2021.php">Tour du GS</a>
- </li>-->
-
-   <li >
- <a href="Tournoi.php">Tournoi unihockey</a>
- </li>
- <li >
- <a href="camp.php">Camp Tenero</a>
- </li>
- <!--<li >
- <a href="VerticaleDesFranches.php">Verticale des Franches</a>
- </li>
- <li >
- <a href="https://www.juradefichrono.ch/informations2022.php?Etape=0&NbrEtape=1&DateCourse=2022-09-04&NomCourse=Course+Orientation">Course d'orientation</a>
- </li>-->
- <li  >
-    <a href="photo.php">Photos</a>
-  </li>
-</ul>
-</center>
-           </div>
-
-   
-   
-   
- 
+$liensMenu = [
+    'index.php'   => 'Accueil',
+    'https://defichrono.ch/pages/informations.php?IdRace=168' => 'Course des Franches',
+    'club.php'    => 'Le Club',
+    'Tournoi.php' => 'Tournoi unihockey',
+    'camp.php'    => 'Camp Tenero',
+    'photo.php'   => 'Photos',
+];
+$pageCourante = basename($_SERVER['SCRIPT_NAME']);
+?>
+<nav class="menu" id="menu-principal" aria-label="Menu principal">
+    <?php foreach ($liensMenu as $adresse => $libelle): ?>
+        <a href="<?= htmlspecialchars($adresse) ?>"<?= $adresse === $pageCourante ? ' aria-current="page"' : '' ?>><?= $libelle ?></a>
+    <?php endforeach; ?>
+</nav>

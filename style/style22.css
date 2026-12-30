@@ -1,601 +1,589 @@
 /* ==========================================================================
-   GSFM - feuille de style principale
-   1. Variables        5. Contenu
-   2. Base             6. Formulaires
-   3. En-tête          7. Tableaux
-   4. Menu             8. Accueil (index.php)
+   GSFM - feuille de style principale (conçue d'abord pour le mobile)
+   1. Variables     4. Composants
+   2. Base          5. Pages
+   3. En-tête       6. Anciennes pages
    ========================================================================== */
 
 /* 1. Variables ============================================================= */
 :root {
     --bleu: #1e8ac2;
-    --bleu-vif: #00b4ff;
+    --bleu-lien: #0f6699;
     --bleu-fonce: #013a59;
     --bleu-pale: #d9f2ff;
-    --voile-bleu: rgba(36, 174, 232, 0.25);
-    --voile-gris: rgba(90, 90, 90, 0.5);
-    --ombre: 5px 5px 5px var(--bleu-fonce);
+    --fond: #f1f9fe;
+    --trait: #c9e2ef;
+    --texte: #1c2b33;
+    --texte-doux: #4d616c;
+    --rayon: 12px;
+    --titres: Oldenburg, Georgia, serif;
+    --marge: clamp(16px, 4vw, 32px);
 }
 
 /* 2. Base ================================================================== */
-body {
-    width: auto;
-    min-width: fit-content;
-    margin: 0 auto 20px;
-    font-family: Oldenburg, Times, arial;
-    font-size: 16px;
-    background: var(--bleu-pale);
-    background-position: center;
-    background-attachment: fixed;
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
 }
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    color: var(--texte);
+    background: var(--fond);
+    overflow-wrap: break-word;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+h1,
+h2,
+h3 {
+    margin: 0 0 0.6em;
+    font-family: var(--titres);
+    font-weight: 400;
+    line-height: 1.25;
+    color: var(--bleu-fonce);
+    text-wrap: balance;
+}
+
+h1 { font-size: clamp(1.8rem, 5vw, 2.5rem); }
+h2 { font-size: clamp(1.4rem, 3.5vw, 1.8rem); }
+h3 { font-size: 1.25rem; }
 
 p {
-    padding: 10px;
-    background: var(--voile-bleu);
+    margin: 0 0 1em;
 }
 
-table {
-    border-spacing: 0;
+a {
+    color: var(--bleu-lien);
 }
 
-fieldset {
-    width: 90%;
-    margin: 5%;
-    border: none;
-    border-image: url("../images/border.png") 30 30 repeat;
-    border-radius: 9px;
+a:hover {
+    color: var(--bleu-fonce);
+}
+
+:focus-visible {
+    outline: 3px solid var(--bleu);
+    outline-offset: 2px;
+}
+
+.invisible {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
 }
 
 /* 3. En-tête =============================================================== */
 .entete {
+    position: sticky;
+    top: 0;
+    z-index: 1100; /* au-dessus des cartes Leaflet */
+    background: white;
+    border-bottom: 3px solid var(--bleu);
+}
+
+.entete-contenu {
     display: flex;
-    justify-content: space-between;
+    flex-wrap: wrap;
     align-items: center;
-    margin: 1.25em 0 3.75em;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 6px var(--marge);
 }
 
-.entete-logo {
-    width: 400px;
-}
-
-.entete-nav {
-    display: flex;
-}
-
-.entete-news {
-    display: grid;
-    grid-template-columns: auto auto;
-    justify-content: start;
-}
-
-.entete-news .titleNews,
-.entete-news .paragrapheNews {
-    display: flow-root;
-    margin: 0;
-    align-content: center;
-}
-
-.icone {
-    font-size: 35px;
-}
-
-.bouton {
-    display: block;
-    float: right;
-    align-content: center;
-    width: 100px;
-    height: 100px;
-    margin: 20px;
-    border-radius: 20px;
-    box-shadow: var(--ombre);
-    font-size: 24px;
-    text-align: center;
-    color: white;
-    background: var(--bleu);
-}
-
-.bouton .fa {
-    font-size: 40px;
-}
-
-.titleNews {
-    margin: 0;
-    padding: 15px;
-    border: 2px solid #555;
-    border-radius: 10px 0 0 10px;
-    box-shadow: var(--ombre);
-    font-size: 120%;
-    font-weight: bold;
-    color: white;
-    background: var(--bleu);
-}
-
-.paragrapheNews {
-    margin: 10px;
-    padding: 10px;
-    border: 2px solid var(--bleu-fonce);
-    border-radius: 0 10px 10px 0;
-    box-shadow: var(--ombre);
-    font-size: 100%;
-    font-weight: normal;
-    color: black;
-    background: var(--bleu-pale);
-}
-
-/* 4. Menu ================================================================== */
-#menu {
+.entete-logo img {
     display: block;
     width: auto;
-    height: auto;
-    margin: 0 auto;
-    overflow: hidden;
+    height: 60px;
 }
 
-#menuDeroulant,
-#menuDeroulant .sousMenu {
-    margin: 0;
-    padding: 0;
-    border: 0;
-    list-style-type: none;
-}
-
-#menuDeroulant .sousMenu {
-    display: none;
-}
-
-#corps li {
-    display: block;
-    width: 200px;
-    height: 40px;
-    margin: 0 auto;
-    overflow: hidden;
-    color: black;
-    list-style-type: none;
-}
-
-#menuDeroulant li {
-    position: relative;
-    float: left;
-    width: 14%;
-    height: 50px;
-    margin: 1.3%;
-    border-radius: 10px;
-    vertical-align: middle;
-    text-decoration: none;
-    color: #000;
-    background-color: var(--bleu-vif);
+.menu-bouton {
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid var(--trait);
+    border-radius: 8px;
+    font: inherit;
+    color: var(--bleu-fonce);
+    background: white;
     cursor: pointer;
 }
 
-#menuDeroulant li:hover {
-    background: #f2462e;
+.menu {
+    display: none;
+    flex-basis: 100%;
+    padding: 6px 0;
 }
 
-#menuDeroulant li:active {
-    background: #5f879d;
+.menu.ouvert {
+    display: block;
 }
 
-#menuDeroulant li a {
-    position: absolute;
-    top: 50%;
+.menu a {
+    display: block;
+    padding: 11px 12px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: var(--bleu-fonce);
+}
+
+.menu a:hover {
+    background: var(--bleu-pale);
+}
+
+.menu a[aria-current] {
+    color: white;
+    background: var(--bleu-lien);
+}
+
+@media (min-width: 960px) {
+    .menu-bouton {
+        display: none;
+    }
+
+    .menu,
+    .menu.ouvert {
+        display: flex;
+        flex-basis: auto;
+        gap: 4px;
+    }
+
+    .entete-logo img {
+        height: 76px;
+    }
+}
+
+.news {
+    color: white;
+    background: var(--bleu-fonce);
+}
+
+.news a {
+    color: inherit;
+}
+
+.news-liste {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 10px var(--marge);
+    list-style: none;
+}
+
+.news-liste li {
+    display: flex;
+    gap: 12px;
+    padding: 3px 0;
+}
+
+.news-liste .fa {
+    line-height: inherit;
+}
+
+/* 4. Composants ============================================================ */
+.page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: clamp(24px, 5vw, 48px) var(--marge);
+}
+
+.section {
+    margin-top: clamp(32px, 6vw, 56px);
+}
+
+.section:first-of-type {
+    margin-top: 0;
+}
+
+h1:not(.invisible) ~ .section {
+    margin-top: clamp(32px, 6vw, 56px);
+}
+
+.carte {
+    padding: clamp(18px, 3vw, 28px);
+    border: 1px solid var(--trait);
+    border-radius: var(--rayon);
+    background: white;
+}
+
+.carte > :last-child {
+    margin-bottom: 0;
+}
+
+.carte + .carte {
+    margin-top: 20px;
+}
+
+.grille {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+    gap: 20px;
+}
+
+.grille-large {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
+}
+
+.grille .carte {
+    margin: 0;
+}
+
+.infos {
+    margin: 0 0 1em;
+    padding: 0;
+    list-style: none;
+}
+
+.infos li {
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr);
+    gap: 12px;
+    padding: 5px 0;
+}
+
+.infos .fa {
+    font-size: 1.25em;
+    line-height: 1.28;
+    text-align: center;
+    color: var(--bleu);
+}
+
+.bouton-lien {
+    display: inline-block;
+    padding: 10px 20px;
+    border: 2px solid var(--bleu-lien);
+    border-radius: 8px;
+    text-decoration: none;
+    color: white;
+    background: var(--bleu-lien);
+}
+
+.bouton-lien:hover {
+    border-color: var(--bleu-fonce);
+    color: white;
+    background: var(--bleu-fonce);
+}
+
+.bouton-lien.secondaire {
+    color: var(--bleu-lien);
+    background: white;
+}
+
+.bouton-lien.secondaire:hover {
+    color: white;
+    background: var(--bleu-fonce);
+}
+
+.boutons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.sponsors {
+    text-align: center;
+}
+
+.sponsors img {
+    display: block;
+    margin: 0 auto;
+}
+
+/* sticky + 100vh : le pied reste en bas de l'écran sur les pages courtes */
+.pied {
+    position: sticky;
+    top: 100vh;
+    padding: 28px var(--marge);
+    font-size: 0.9375rem;
+    text-align: center;
+    color: white;
+    background: var(--bleu-fonce);
+}
+
+.pied p {
+    margin: 0;
+}
+
+.pied a {
+    color: inherit;
+}
+
+/* 5. Pages ================================================================= */
+/* Accueil */
+.accueil-photo {
+    padding: 16px var(--marge) 0;
+    background: linear-gradient(var(--bleu-pale), var(--fond));
+}
+
+.accueil-photo img {
     display: block;
     width: 100%;
-    margin: 0;
-    text-decoration: none;
-    color: #000;
-    transform: translateY(-50%);
+    max-width: 1100px;
+    margin: 0 auto;
 }
 
-#menuDeroulant .sousMenu li a:hover {
-    background-color: #f2462e;
-    background-image: none;
+.evenement {
+    display: grid;
+    gap: 20px;
+    align-items: center;
 }
 
-/* 5. Contenu =============================================================== */
-.title {
-    margin: 10px 10px 0;
-    padding: 15px 15px 15px 30px;
-    border: 2px solid var(--bleu-fonce);
-    border-radius: 10px 10px 0 0;
-    box-shadow: 5px 10px 5px var(--bleu-fonce);
-    font-size: 130%;
-    font-weight: bold;
-    color: white;
-    background: var(--bleu);
+.evenement-texte > :last-child {
+    margin-bottom: 0;
 }
 
-.title table {
-    border-collapse: collapse;
+.evenement-image {
+    display: block;
+    width: 100%;
+    border-radius: 8px;
 }
 
-.title td {
-    padding: 10px;
+.evenement-image img {
+    display: block;
+    border-radius: inherit;
 }
 
+img.evenement-image {
+    max-height: 360px;
+    object-fit: contain;
+}
+
+@media (min-width: 720px) {
+    .evenement {
+        grid-template-columns: 1fr 1fr;
+        gap: 32px;
+    }
+
+    .evenement > :only-child {
+        grid-column: 1 / -1;
+    }
+}
+
+/* Club */
+.fonction,
+.remarque {
+    margin-bottom: 0.3em;
+    font-size: 0.9375rem;
+    color: var(--texte-doux);
+}
+
+.lien-admin {
+    margin: 32px 0 0;
+    font-size: 0.9375rem;
+    text-align: right;
+}
+
+/* Tournoi */
+.banniere {
+    display: block;
+    width: 100%;
+}
+
+.podium {
+    margin: 0 0 1em;
+    padding-left: 1.4em;
+}
+
+.podium li {
+    padding: 3px 0 3px 4px;
+}
+
+.podium li::marker {
+    font-weight: 700;
+    color: var(--bleu-lien);
+}
+
+.photo-resultat {
+    display: block;
+    margin-bottom: 1em;
+    border-radius: 8px;
+}
+
+/* Camp */
+.texte p {
+    max-width: 68ch;
+}
+
+.texte h2:not(:first-child) {
+    margin-top: 1.4em;
+}
+
+.galerie-camp {
+    margin-top: 32px;
+}
+
+.galerie-camp img {
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--rayon);
+}
+
+[id] {
+    scroll-margin-top: 110px; /* hauteur de l'en-tête fixe */
+}
+
+/* Photos */
+.galerie {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr));
+    align-items: center;
+    gap: 12px;
+}
+
+@media (min-width: 720px) {
+    .galerie {
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+        gap: 16px;
+    }
+}
+
+.galerie a {
+    overflow: hidden;
+    border-radius: var(--rayon);
+    background: var(--bleu-pale);
+}
+
+.galerie img {
+    display: block;
+    width: 100%;
+    transition: transform 0.25s;
+}
+
+.galerie a:hover img {
+    transform: scale(1.04);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .galerie img {
+        transition: none;
+    }
+}
+
+/* 6. Anciennes pages =======================================================
+   Pages présentes seulement sur le serveur (formulaire_club.php, ...) : leurs
+   classes sont conservées et reprennent le nouveau style. */
+#corps,
+#main,
+#info,
+#Information {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 16px var(--marge);
+}
+
+#corps #main,
+#corps #info,
+#corps #Information {
+    padding: 0;
+}
+
+.title,
+.titleCenter,
 .title2 {
-    margin: 10px;
-    padding: 10px;
-    border: 0;
-    font-size: 5em;
-    font-weight: bold;
-    list-style-type: none;
-    background: #b3f3fa;
+    margin: 24px 0 0;
+    padding: 12px 20px;
+    border-radius: var(--rayon) var(--rayon) 0 0;
+    font-family: var(--titres);
+    font-size: 1.25rem;
+    color: white;
+    background: var(--bleu-lien);
 }
 
 .titleCenter {
-    margin: 20px 10px 5px;
-    padding: 10px;
-    font-size: 120%;
-    font-weight: bold;
     text-align: center;
-    background: var(--bleu-vif);
 }
 
 .paragraphe,
 .paragraphe2 {
-    margin: 10px;
-    padding: 10px;
-    border: 2px solid var(--bleu-fonce);
-    border-radius: 0 0 10px 10px;
-    box-shadow: var(--ombre);
-    font-size: 100%;
-    font-weight: normal;
-    color: black;
-    background: var(--bleu-pale);
-}
-
-.paragraphe2 {
-    border-color: #034d74;
-    background: linear-gradient(to top, #00a6ff, 90%, var(--bleu-fonce));
+    margin: 0 0 24px;
+    padding: 20px;
+    border: 1px solid var(--trait);
+    border-radius: 0 0 var(--rayon) var(--rayon);
+    background: white;
 }
 
 .boldText {
     font-weight: bold;
 }
 
-.img {
-    width: auto;
-}
-
 .imgCenter {
     display: block;
-    width: 75%;
-    margin-left: auto;
-    margin-right: auto;
+    margin: 0 auto;
 }
 
-.imgIndex {
-    margin: 0 10px;
-    border: 2px solid #555;
-    border-radius: 10px 0;
-    font-size: 120%;
-    font-weight: bold;
-    color: white;
-    background: #bbb;
+fieldset {
+    min-width: 0;
+    margin: 0 0 24px;
+    padding: 20px;
+    border: 1px solid var(--trait);
+    border-radius: var(--rayon);
+    background: white;
 }
 
-.ImgVignette {
-    margin: 10px;
-    padding: 5px;
-    border-radius: 0 10px;
-    font-size: 120%;
-    font-weight: bold;
-    color: white;
-    background: #bbb;
-}
-
-#en_tete {
-    width: auto;
-    margin: 10px auto 0;
-}
-
-#image {
-    width: auto;
-    height: 300px;
-    margin: 10px auto;
-    background: url("../images/membre4.png") center no-repeat;
-}
-
-#corps {
-    width: auto;
-    margin: 0 auto 20px;
-    padding: 1px;
-    text-align: left;
-    color: black;
-    background-position: center;
-}
-
-#int_corps {
-    padding: 10px;
-}
-
-#main {
-    margin: 10px;
-    padding: 2px 0 2px 10px;
-    border: none;
-    border-radius: 10px;
-    background: var(--voile-gris);
-}
-
-#news {
-    float: right;
-    width: 250px;
-    margin: 15px 15px 5px 5px;
-    padding: 0;
-    border: none;
-    border-radius: 10px;
-    background: var(--voile-gris);
-}
-
-#main fieldset,
-#news fieldset {
-    border: 1px;
-    border-radius: 9px;
-    background: url("../images/fond_fieldset4.jpg");
-}
-
-#main fieldset {
-    margin: 10px;
-}
-
-#news fieldset {
-    width: 217px;
-}
-
-#info fieldset {
-    padding: 10px;
-    border: none;
-    border-bottom: 1px solid #c0c0c0;
-    text-align: left;
-}
-
-#info li {
-    display: block;
-    float: left;
-    width: 150px;
-    height: 55px;
-    margin: auto;
-    padding: 0;
-    border: 1px solid #fff;
-    vertical-align: middle;
-    text-align: center;
-    text-decoration: none;
-    color: black;
-    background: url("../images/bouton3.png");
-}
-
-#info li a:link,
-#info li a:visited {
-    vertical-align: middle;
-    text-decoration: none;
-    color: black;
-}
-
-#Information fieldset {
-    margin-top: 20px;
-    border: none;
-    background: rgba(36, 174, 232, 0.10);
-}
-
-#Information table {
-    margin-top: 15px;
-    text-align: left;
-    background: var(--voile-bleu);
-}
-
-#Information p {
-    padding: 10px;
-}
-
-#resultat h3 {
-    text-align: left;
-}
-
-#font_page {
-    bottom: 0;
-    display: block;
-    width: auto;
-    margin: 0;
-    font-size: 10px;
-    text-align: center;
-}
-
-/* 6. Formulaires =========================================================== */
+label,
 .label {
     display: block;
-    float: left;
-    width: 250px;
-    margin-left: 40%;
+    margin-top: 12px;
 }
 
-#formulaire {
-    text-align: left;
+input,
+select,
+textarea {
+    max-width: 100%;
+    padding: 9px 12px;
+    border: 1px solid #8aa5b3;
+    border-radius: 6px;
+    font: inherit;
 }
 
-#formulaire p {
-    background: #c0c0c0;
-}
-
-#formulaire label {
-    display: block;
-    float: left;
-    width: 210px;
-    margin-left: 20px;
-}
-
-#formulaire input {
-    margin-left: 100px;
-}
-
-#step label {
-    display: block;
-    float: left;
-    width: 100px;
-}
-
-#step input,
-#step textarea {
-    background-color: #ccc;
-}
-
-#image input {
-    background-color: #fff;
-}
-
-/* 7. Tableaux ============================================================== */
-#tournoi td {
-    padding: 10px;
-}
-
-#tournoi tr {
-    background: #b8e3fa;
-}
-
-#event tr {
-    background: #c0c0c0;
+input[type="checkbox"],
+input[type="radio"],
+input[type="image"] {
+    padding: 0;
+    border: 0;
 }
 
 #TableauResulat,
-#TableauResulat table,
-#TableauCat table {
-    width: auto;
+#TableauCat,
+#tabinfo {
+    overflow-x: auto;
 }
 
 #TableauResulat table,
-#TableauCat table {
-    margin: 10px;
-}
-
-#TableauResulat table,
+#TableauCat table,
 #tabinfo table {
     border-collapse: collapse;
-    font-family: Arial, Helvetica, sans-serif;
-}
-
-#TableauResulat table {
-    font-size: 12px;
-}
-
-#tabinfo table {
-    margin-top: 10px;
+    font-size: 0.9375rem;
 }
 
 #TableauResulat th,
 #TableauCat th,
 #tabinfo th {
-    height: 30px;
-    border-bottom: 1px solid #ddd;
+    padding: 10px;
     text-align: left;
-}
-
-#TableauResulat th,
-#TableauCat th {
-    width: auto;
-    padding-left: 20px;
-}
-
-#TableauResulat th,
-#tabinfo th {
     color: white;
-    background-color: var(--bleu);
+    background: var(--bleu-lien);
 }
 
 #TableauResulat td,
 #TableauCat td,
 #tabinfo td {
-    height: 15px;
     padding: 10px;
-    border-bottom: 1px solid #ddd;
-    text-align: left;
-}
-
-#TableauResulat td,
-#TableauCat td {
-    width: auto;
-}
-
-#TableauResulat tr {
-    table-layout: fixed;
+    border-bottom: 1px solid var(--trait);
 }
 
 #TableauResulat tr:nth-child(even),
 #TableauCat tr:nth-child(even),
 #tabinfo tr:nth-child(even) {
-    background-color: #f2f2f2;
-}
-
-/* 8. Accueil (index.php) =================================================== */
-.diaporama {
-    display: block;
-    height: 300px;
-    margin: auto;
-}
-
-/* Les blocs titre + contenu sont collés l'un à l'autre. */
-.evenement > *,
-.entrainements > *,
-.entrainement > *,
-.lien-club > * {
-    margin: 0;
-}
-
-.calendrier {
-    box-sizing: border-box;
-    width: 80%;
-    min-width: min-content;
-    margin: 0 auto;
-}
-
-/* min-width : la carte s'élargit plutôt que de laisser déborder l'image. */
-.evenement {
-    width: 81%;
-    min-width: min-content;
-    margin: 10px auto 0;
-}
-
-.evenement-corps {
-    display: flex;
-    align-items: center;
-}
-
-.evenement-colonne {
-    flex: 1 1 50%;
-}
-
-.evenement .ImgVignette {
-    width: 500px;
-}
-
-/* Grille « icône + texte » */
-.infos {
-    display: grid;
-    grid-template-columns: 52px auto;
-    align-items: center;
-    width: fit-content;
-}
-
-.lien-info {
-    color: inherit;
-}
-
-.entrainements {
-    width: 90%;
-    margin: 40px auto 0;
-}
-
-.entrainement {
-    display: inline-block;
-    width: 400px;
-    margin: 10px;
-}
-
-.lien-club {
-    display: block;
-    width: 80%;
-    margin: 40px auto 0;
-    text-decoration: none;
-}
-
-.lien-club img {
-    width: 500px;
+    background: var(--fond);
 }

@@ -1,207 +1,112 @@
- <!DOCTYPE html >
-<html >
-<?php include("head.php"); ?>
-<body>
-        		
-<body>
-        		
-				<img style="width:100%" src="images/CouvertureTournoiV2.jpg">
-			 
-			 </img>
-<?php include("menu_vertical.php"); ?> 
+<?php
+$titrePage = 'Tournoi unihockey';
 
- <Div id="main">
-<div id="tournoi">
-<div class="title">Le tournoi</div>
-<div class="paragraphe">
-	<center>
- <img id="images" src="images/Tournoi2025_2.jpg" style="height:300px;margin:auto;"></img>
-</center>
-</div>
+$infos = [
+    ['fa-calendar-o', 'samedi 20 novembre 2027'],
+    ['fa-map-marker', 'Salle polyvalente, Le Noirmont'],
+    ['fa-cutlery', 'Restauration disponible sur place'],
+    ['fa-shower', 'Vestiaires et douches disponibles sur place'],
+];
 
-</div>
-<div class="title">	<i class="fa fa-calendar-o"  style= "font-size: 35px;margin: 2px,5px;"></i>
-			
-				édition 2026
-			
-<div class="paragraphe">
-	<table style="width : 100%">
-		<tr >
-			<td style="width : 50px">
-				<i class="fa fa-calendar-o"  style= "font-size: 35px;"></i>
-			</td>
-			<td>
-				samedi 21 novembre 2026
-			</td>
-		</tr>
-		<tr style="Height : 20px">
-		</tr>
-		<tr>
-			<td style="width : 50px">
-				<i class="fa fa-map-marker"  style= "font-size: 35px;"></i>
-			</td>
-			<td>
- 				Salle polyvalente le noirmont
-			</TD>
-		</tr>
-		<tr style="Height : 20px">
-		</tr>
-		<tr>
-			<td style="width : 50px">
-					<i class="fa fa-info-circle"  style= "font-size: 35px;"></i>
-				</td>
-			<td>
-				Le tournoi  se déroulera en deux petits tournois </br></br>
-				premier tournoi :   2 adultes et 3 enfants 2011 et plus jeunes</br></br>
-				deuxième tournoi :   4 adultes.
-				</br></br>
-			</td>
-		</tr>
-		<tr style="Height : 20px">
-		</tr>
-		<tr>
-			<td style="width : 50px">
-							<i class="fa fa-clock-o"  style= "font-size: 35px;"></i>
-			</td>
-			<td>
-				premier tournoi :   horaire provisoire 11h00 à 14h00</br></br>
-				deuxième tournoi :  horaire provisoire  17h00 à 20h00 
-			</tD>
-		</tr>
-		<tr style="Height : 20px">
-		</tr>
-		<tr>
-			<td style="width : 50px">
-							<i class="fa fa-cutlery"  style= "font-size: 35px;"></i>
-			</td>
-			<td>
-				 restauration disponible sur place
-			</tD>
-		</tr>
-		<tr style="Height : 20px">
-		</tr>
-		<tr>
-			<td style="width : 50px">
-							<i class="fa fa-shower "  style= "font-size: 35px;"></i>
-			</td>
-			<td>
-			Vestiaires et douche disponible sur place
-			</tD>
-		</tr>
-		</table>
+// Titre, podium, classement PDF, photo
+$resultats = [
+    ['2026 : Petit tournoi', ["Les Dragons", 'Red Tigers', 'FC Bayern Moniques'], '', ''],
+    ['2026 : Grand tournoi', ['Les Rugueux', 'HC Cuites sans frontières', 'La 5s'], '', ''],
+    ['2025 : Petit tournoi', ["Les mouillés d'chaud", 'Très cru', 'Les Rugueux'], '', ''],
+    ['2025 : Grand tournoi', ['FC Bayern Monique', 'Les Rastas Rhockey', 'HC Lugano'], '', ''],
+    ['2024 : Petit tournoi', ['Marina Coiffure', 'Le Real du Noirmont', 'Le Bayern de Monique'], 'Classement final petit tournoi2024.pdf', 'Vainqueur petit tournoi 2023.jpg'],
+    ['2024 : Grand tournoi', ['Glovelier Sharks', "Les Chasseurs d'Apéro", 'Creew’N'], 'Classement final grand tournoi2024.pdf', 'Les finalistes du Grand Tournoi2024.jpg'],
+];
 
+$classements2023 = [
+    'Classement final grand tournoi'  => 'Classement final grand tournoi2023.pdf',
+    'Classement final petit tournoi'  => 'Classement final petit tournoi2023.pdf',
+    'Phase de poules grand tournoi'   => 'Classement phase de poules grand tournoi2023.pdf',
+    'Phase de poules petit tournoi'   => 'Classement petit tournoi phase de poules2023.pdf',
+];
+?>
+<!DOCTYPE html>
+<html lang="fr">
+<?php include __DIR__ . '/head.php'; ?>
 
+<img class="banniere" src="images/CouvertureTournoiV2.jpg" width="5000" height="1167" alt="">
 
-</div>
-<div class="title">Inscriptions</div>
-<div class="paragraphe">
+<main class="page">
+    <h1 class="invisible">Tournoi unihockey</h1>
 
-	<table style="width : 100%">
-		<tr>
-			<td style="width : 50px">
-			<i class="fa fa-exclamation-triangle" style= "font-size: 35px;"></i> 
-			</td>
-			<td>
-			Dans les 2 tournois, le nombre d'équipes est limité.
-			</td>
-		</tr>
-		<tr  style="Height : 20px">
-		</tr>
-		<tr>
-			<td style="width : 50px">
-			<i class="fa fa-info-circle"  style= "font-size: 35px;"></i>
-			</td>
-			<td>
-			Les intéressés recevront des informations complémentaires après la séance du comité du 9 novembre.
-			</td>
-		</tr>
-		<tr style="Height : 20px">
-		</tr>
-		<tr>
-			<td style="width : 50px">
-			<i class="fa fa-envelope-o" style= "font-size: 35px;"></i> 
-			</td>
-			<td>
-			Joly Michel 079 276 42 19 ou michel.joly53@gmail.com 
-			</td>
-		</tr>
-</table>
- <div class="title"><i class="fa fa-trophy"  style= "font-size: 30px;"></i>  Résultats 2025 : Petit tournoi </div>
-<div class="paragraphe">
-	<p> 1 : Les mouillés d'chaud</p>
-	<p> 2 : Très cru</p>
-	<p> 3 : Les Rugueux </p>
-	<!--<p><a href="pdf/Classement final petit tournoi2024.pdf"target="_blank">classement final  </a></p>
-	<a href="images/Vainqueur petit tournoi 2023.jpg"  class="lightbox"><img src="images/Vainqueur petit tournoi 2023.jpg"  width="600"></img></a>-->
-</div>
-<div class="title"><i class="fa fa-trophy"  style= "font-size: 30px;"></i>  Résultats 2025 : Grand Tournoi </div>
-<div class="paragraphe">
-	<p> 1 : FC Bayern Monique</p>
-	<p> 2 : les Rastas Rhockey </p>
-	<p> 3 : HC Lugano </p>
-	<!--<p><a href="pdf/Classement final grand tournoi2024.pdf"target="_blank">classement final </a></p>
-	<a href="images/Les finalistes du Grand Tournoi2024.jpg"  class="lightbox"><img src="images/Les finalistes du Grand Tournoi2024.jpg" width="600"></img></a>-->
-</div>
+    <section class="carte evenement">
+        <div class="evenement-texte">
+            <h2>Édition 2027</h2>
+            <ul class="infos">
+                <?php foreach ($infos as [$icone, $texte]): ?>
+                    <li><i class="fa <?= $icone ?>" aria-hidden="true"></i> <span><?= $texte ?></span></li>
+                <?php endforeach; ?>
+            </ul>
+        </div>
+        <img class="evenement-image" src="images/Tournoi2025_2.jpg" width="1600" height="1200" alt="Le tournoi 2025"
+             data-diaporama="images/Tournoi2025_2.jpg|images/Tournoi2025_3.jpg|images/Tournoi2025_4.jpg|images/Tournoi2025_1.jpg">
+    </section>
 
-<div class="title"><i class="fa fa-trophy"  style= "font-size: 30px;"></i>  Résultats 2024 : Petit tournoi </div>
-<div class="paragraphe">
-	<p> 1 : Marina Coiffure</p>
-	<p> 2 : Le Real du Noirmont </p>
-	<p> 3 : Le Bayern de Monique </p>
-	<p><a href="pdf/Classement final petit tournoi2024.pdf"target="_blank">classement final  </a></p>
-	<a href="images/Vainqueur petit tournoi 2023.jpg"  class="lightbox"><img src="images/Vainqueur petit tournoi 2023.jpg"  width="600"></img></a>
-</div>
-<div class="title"><i class="fa fa-trophy"  style= "font-size: 30px;"></i>  Résultats 2024 : Grand Tournoi </div>
-<div class="paragraphe">
-	<p> 1 : Glovelier Sharks</p>
-	<p> 2 : les Chasseurs d'Apéro </p>
-	<p> 3 : Creew’N </p>
-	<p><a href="pdf/Classement final grand tournoi2024.pdf"target="_blank">classement final </a></p>
-	<a href="images/Les finalistes du Grand Tournoi2024.jpg"  class="lightbox"><img src="images/Les finalistes du Grand Tournoi2024.jpg" width="600"></img></a>
-</div>
+    <section class="section">
+        <h2>Deux petits tournois</h2>
+        <div class="grille">
+            <article class="carte">
+                <h3>Premier tournoi</h3>
+                <ul class="infos">
+                    <li><i class="fa fa-users" aria-hidden="true"></i> <span>2 adultes et 3 enfants 2011 et plus jeunes</span></li>
+                    <li><i class="fa fa-clock-o" aria-hidden="true"></i> <span>11h00 à 14h00 (horaire provisoire)</span></li>
+                </ul>
+            </article>
+            <article class="carte">
+                <h3>Deuxième tournoi</h3>
+                <ul class="infos">
+                    <li><i class="fa fa-users" aria-hidden="true"></i> <span>4 adultes</span></li>
+                    <li><i class="fa fa-clock-o" aria-hidden="true"></i> <span>17h00 à 20h00 (horaire provisoire)</span></li>
+                </ul>
+            </article>
+        </div>
+    </section>
 
-<div class="title"><i class="fa fa-trophy"  style= "font-size: 30px;"></i>  Résultats 2023</div>
+    <section class="section">
+        <h2>Inscriptions</h2>
+        <div class="carte">
+            <ul class="infos">
+                <li><i class="fa fa-exclamation-triangle" aria-hidden="true"></i> <span>Dans les 2 tournois, le nombre d'équipes est limité.</span></li>
+                <li><i class="fa fa-info-circle" aria-hidden="true"></i> <span>Les intéressés recevront des informations complémentaires après la séance du comité du 9 novembre.</span></li>
+                <li><i class="fa fa-envelope-o" aria-hidden="true"></i> <span>Joly Michel, <a href="tel:0792764219">079 276 42 19</a> ou <a href="mailto:michel.joly53@gmail.com">michel.joly53@gmail.com</a></span></li>
+            </ul>
+        </div>
+    </section>
 
-<div class="paragraphe">
-<p><a href="pdf/Classement final grand tournoi2023.pdf"target="_blank">classement final grand tournoi </a></p>
-<p><a href="pdf/Classement final petit tournoi2023.pdf"target="_blank">classement final petit tournoi </a></p>
-<p><a href="pdf/Classement phase de poules grand tournoi2023.pdf"target="_blank">phase de poules grand tournoi </a></p>
-<p><a href="pdf/Classement petit tournoi phase de poules2023.pdf"target="_blank">phase de poules petit tournoi </a></p>
-</div>
+    <section class="section">
+        <h2>Résultats</h2>
+        <div class="grille grille-large">
+            <?php foreach ($resultats as [$titre, $podium, $pdf, $photo]): ?>
+                <article class="carte">
+                    <h3><i class="fa fa-trophy" aria-hidden="true"></i> <?= $titre ?></h3>
+                    <ol class="podium">
+                        <?php foreach ($podium as $equipe): ?><li><?= $equipe ?></li><?php endforeach; ?>
+                    </ol>
+                    <?php if ($photo): ?>
+                        <a href="images/<?= rawurlencode($photo) ?>"><img class="photo-resultat" src="images/<?= rawurlencode($photo) ?>" width="1600" height="1200" alt="Photo du tournoi" loading="lazy"></a>
+                    <?php endif; ?>
+                    <?php if ($pdf): ?>
+                        <a href="pdf/<?= rawurlencode($pdf) ?>" target="_blank"><i class="fa fa-file-pdf-o" aria-hidden="true"></i> Classement final</a>
+                    <?php endif; ?>
+                </article>
+            <?php endforeach; ?>
+            <article class="carte">
+                <h3><i class="fa fa-trophy" aria-hidden="true"></i> 2023</h3>
+                <ul class="infos">
+                    <?php foreach ($classements2023 as $libelle => $pdf): ?>
+                        <li><i class="fa fa-file-pdf-o" aria-hidden="true"></i> <a href="pdf/<?= rawurlencode($pdf) ?>" target="_blank"><?= $libelle ?></a></li>
+                    <?php endforeach; ?>
+                </ul>
+            </article>
+        </div>
+    </section>
+</main>
 
-
-
-
- </div>
- <?php include ("footer.php"); ?>
- </div>
-
- </body>
-
+<?php include __DIR__ . '/footer.php'; ?>
+</body>
 </html>
-
-<script>
-	var myVar=setInterval(function(){myTimer()},4000);
-var MonTableau = ["Tournoi2025_1.jpg","Tournoi2025_2.jpg","Tournoi2025_3.jpg","Tournoi2025_4.jpg"];
-var i = 0;
-function myTimer() {		
-	i+= 1; 
-	if (i>4)
-	{
-	i=0;
-	}
-    var link = "images/" + MonTableau[i];
-chageImg(document.getElementById("images"),link);
-}
-
-function chageImg(domImg,srcImage)
-    {
-        console.log("fun chg img");
-        var img = new Image();
-        img.onload = function()
-        {
-            // Load completed
-            domImg.src = this.src;
-        };
-        img.src = srcImage;
-    }</script>

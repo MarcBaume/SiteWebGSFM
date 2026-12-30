@@ -10,93 +10,86 @@ function attribut($valeur)
     return htmlspecialchars((string) $valeur, ENT_QUOTES, 'UTF-8', false);
 }
 
-/** Affiche une ligne « icône + texte ». $html est affiché tel quel ; $icone peut être vide. */
+/** Affiche une ligne « icône + texte », sauf si le texte est vide. $html est affiché tel quel. */
 function ligneInfo($icone, $html)
 {
-    ?>
-    <div><?php if ($icone !== ''): ?><i class="fa <?= $icone ?> icone"></i><?php endif; ?></div>
-    <div><p><?= $html ?></p></div>
-    <?php
+    if (trim((string) $html) !== '') {
+        echo '<li><i class="fa ', $icone, '" aria-hidden="true"></i> <span>', $html, '</span></li>';
+    }
 }
 ?>
 <!DOCTYPE html>
 <html lang="fr">
 <?php include __DIR__ . '/head.php'; ?>
 
-<img id="images" class="diaporama" src="images/membre.png" alt="Membres du club">
+<div class="accueil-photo">
+    <img src="images/membre.png" width="1024" height="312" alt="Les membres du club"
+         data-diaporama="images/membre.png|images/membre1.png|images/membre2.png|images/membre3.png|images/membre4.png">
+</div>
 
-<section class="calendrier paragraphe2">
-    <?php foreach ($evenements as $evenement): ?>
-        <article class="evenement">
-            <div class="title"><?= $evenement['Titre'] ?></div>
-            <div class="paragraphe evenement-corps">
-                <div class="evenement-colonne">
-                    <div class="infos">
+<main class="page">
+    <h1 class="invisible">Groupe Sportif Franches-Montagnes</h1>
+
+    <?php if ($evenements): ?>
+    <section class="section">
+        <h2>Manifestations</h2>
+        <?php foreach ($evenements as $evenement): ?>
+            <article class="carte evenement">
+                <div class="evenement-texte">
+                    <h3><?= $evenement['Titre'] ?></h3>
+                    <ul class="infos">
                         <?php
                         ligneInfo('fa-calendar-o', $evenement['date']);
-                        if (strlen((string) $evenement['heure']) > 1) {
-                            ligneInfo('fa-clock-o', $evenement['heure']);
-                        }
+                        ligneInfo('fa-clock-o', $evenement['heure']);
                         ligneInfo('fa-map-marker', $evenement['lieu']);
-                        if (strlen((string) $evenement['pathWeb']) > 1) {
-                            ligneInfo('fa-info-circle', '<a class="lien-info" href="' . attribut($evenement['pathWeb']) . '">plus d\'informations...</a>');
-                        }
                         ?>
-                    </div>
+                    </ul>
+                    <?php if (strlen((string) $evenement['pathWeb']) > 1): ?>
+                        <a class="bouton-lien" href="<?= attribut($evenement['pathWeb']) ?>">Plus d'informations</a>
+                    <?php endif; ?>
                 </div>
-                <div class="evenement-colonne">
-                    <img class="ImgVignette" src="<?= attribut($evenement['pathImage']) ?>" alt="">
-                </div>
-            </div>
-        </article>
-    <?php endforeach; ?>
-</section>
+                <?php if (strlen((string) $evenement['pathImage']) > 1): ?>
+                    <img class="evenement-image" src="<?= attribut($evenement['pathImage']) ?>" alt="">
+                <?php endif; ?>
+            </article>
+        <?php endforeach; ?>
+    </section>
+    <?php endif; ?>
 
-<section class="entrainements">
-    <div class="title">Entrainements</div>
-    <div class="paragraphe2">
-        <?php foreach ($entrainements as $entrainement): ?>
-            <article class="entrainement">
-                <div class="title"><?= $entrainement['jour'] ?></div>
-                <div class="paragraphe">
-                    <div class="infos">
+    <?php if ($entrainements): ?>
+    <section class="section">
+        <h2>Entraînements</h2>
+        <div class="grille">
+            <?php foreach ($entrainements as $entrainement): ?>
+                <article class="carte">
+                    <h3><?= $entrainement['jour'] ?></h3>
+                    <ul class="infos">
                         <?php
                         ligneInfo('fa-map-marker', $entrainement['lieu']);
                         ligneInfo('fa-clock-o', $entrainement['debut'] . ' - ' . $entrainement['fin']);
-                        ligneInfo('', $entrainement['activite']);
+                        ligneInfo('fa-info-circle', $entrainement['activite']);
                         ?>
-                    </div>
-                </div>
-            </article>
-        <?php endforeach; ?>
-    </div>
-</section>
+                    </ul>
+                </article>
+            <?php endforeach; ?>
+        </div>
+    </section>
+    <?php endif; ?>
 
-<a class="lien-club" href="club.php">
-    <div class="title">Le Club</div>
-    <div class="paragraphe2"><img src="vignettes/VignettesClub.png" alt="Le Club"></div>
-</a>
+    <section class="section">
+        <h2>Le Club</h2>
+        <div class="carte evenement">
+            <div class="evenement-texte">
+                <p>Un groupe ouvert aux enfants et aux adultes, qui pratique principalement la course à pied.</p>
+                <a class="bouton-lien" href="club.php">Découvrir le club</a>
+            </div>
+            <img class="evenement-image" src="images/img_accueil2.jpg" width="1200" height="800" alt="" loading="lazy">
+        </div>
+    </section>
 
-<?php include __DIR__ . '/sponsors.php'; ?>
+    <?php include __DIR__ . '/sponsors.php'; ?>
+</main>
+
 <?php include __DIR__ . '/footer.php'; ?>
-
-<script>
-(function () {
-    var photos = ['membre.png', 'membre1.png', 'membre2.png', 'membre3.png', 'membre4.png'];
-    var diaporama = document.getElementById('images');
-    var position = 0;
-
-    setInterval(function () {
-        position = (position + 1) % photos.length;
-
-        // L'image n'est remplacée qu'une fois chargée, pour éviter un clignotement.
-        var image = new Image();
-        image.onload = function () {
-            diaporama.src = image.src;
-        };
-        image.src = 'images/' + photos[position];
-    }, 4000);
-})();
-</script>
 </body>
 </html>

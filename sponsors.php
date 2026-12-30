@@ -1,6 +1,6 @@
-
-<div class="title">Sponsors club</div>
-    <div class="paragraphe2" style="margin-top:0px">
-        <img style="margin-left: 10%;margin-right: 10%; width:80%;" src="images/SponsorsClub.png"   alt=""  /></a>
+<section class="section">
+    <h2>Sponsors du club</h2>
+    <div class="carte sponsors">
+        <img src="images/SponsorsClub.png" width="1000" height="200" alt="Joseph Baume, Masini Groupe, Boucherie St-Hubert" loading="lazy">
     </div>
-
+</section>
